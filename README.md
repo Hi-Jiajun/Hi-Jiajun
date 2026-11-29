@@ -63,7 +63,7 @@
 ## 📊 研发遥测 <sub>Telemetry</sub>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats/overview-dark.svg?v=50da1d41927c" /><img width="430" src="./assets/generated/stats/overview-light.svg?v=27a0e38772a3" alt="GitHub overview stats" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats/overview-dark.svg?v=697ca916616c" /><img width="430" src="./assets/generated/stats/overview-light.svg?v=6d4a8f7e90aa" alt="GitHub overview stats" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats/languages-dark.svg?v=7622ba7d55e8" /><img width="430" src="./assets/generated/stats/languages-light.svg?v=b00e80cdcdd1" alt="Most used languages" /></picture>
 </p>
 

@@ -39,7 +39,7 @@
 #### 📱 移动 SoC 与无线边界 <sub>Mobile SoC & Wireless Lab</sub>
 
 <p align="center">
-  <a href="https://github.com/Hi-Jiajun/dijun-kernel-devicetree"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/cards/dijun-kernel-devicetree-dark.svg?v=6c8f66e110cc" /><img width="430" src="./assets/generated/cards/dijun-kernel-devicetree-light.svg?v=8ad572c11773" alt="dijun-kernel-devicetree" /></picture></a>
+  <a href="https://github.com/Hi-Jiajun/dijun-kernel-devicetree"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/cards/dijun-kernel-devicetree-dark.svg?v=d403a064bdd9" /><img width="430" src="./assets/generated/cards/dijun-kernel-devicetree-light.svg?v=a00f92017a8f" alt="dijun-kernel-devicetree" /></picture></a>
   <a href="https://github.com/Hi-Jiajun/mt6639-wifi7-dijun"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/cards/mt6639-wifi7-dijun-dark.svg?v=abc2fcdbfa95" /><img width="430" src="./assets/generated/cards/mt6639-wifi7-dijun-light.svg?v=514ac119c9d5" alt="mt6639-wifi7-dijun" /></picture></a>
 </p>
 
@@ -63,8 +63,8 @@
 ## 📊 研发遥测 <sub>Telemetry</sub>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats/overview-dark.svg?v=697ca916616c" /><img width="430" src="./assets/generated/stats/overview-light.svg?v=6d4a8f7e90aa" alt="GitHub overview stats" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats/languages-dark.svg?v=7622ba7d55e8" /><img width="430" src="./assets/generated/stats/languages-light.svg?v=b00e80cdcdd1" alt="Most used languages" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats/overview-dark.svg?v=e5b0fdc50f93" /><img width="430" src="./assets/generated/stats/overview-light.svg?v=901712f73f7b" alt="GitHub overview stats" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats/languages-dark.svg?v=3f4bae724ab8" /><img width="430" src="./assets/generated/stats/languages-light.svg?v=6d0b1505fb8d" alt="Most used languages" /></picture>
 </p>
 
 ## ✍️ 最新文章 <sub>Latest Writing</sub>

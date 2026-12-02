@@ -5,7 +5,7 @@ on:
   repository_dispatch:
     types: [blog-published]
   schedule:
-    - cron: "17 5 * * *"  # daily sync for repos & blog RSS
+    - cron: "17 5 * * 1"  # weekly Monday sync (blog posts trigger immediately via repository_dispatch)
   push:
     branches:
       - main
@@ -14,8 +14,6 @@ on:
       - profile-data.yml
       - scripts/generate_readme.py
       - scripts/requirements.txt
-      - assets/profile-banner.svg
-      - assets/profile-banner-light.svg
       - .github/workflows/update-profile.yml
 
 permissions:
@@ -48,16 +46,37 @@ jobs:
       - name: Generate README
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python scripts/generate_readme.py --config profile-data.yml --template README.template.md --output README.md
+        run: python scripts/generate_readme.py --config profile-data.yml --template README.template.md --output README.md --strict
 
       - name: Commit and push changes
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A README.md assets/generated/
+          git add README.md assets/generated/
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
+          fi
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            NON_OVERVIEW=$(git diff --cached --name-only | grep -vE '^(README\.md|assets/generated/stats/overview-(dark|light)\.svg)$' || true)
+            README_NON_OV=$(git diff --cached -U0 README.md | grep -E '^[+-][^+-]' | grep -v 'assets/generated/stats/overview-' || true)
+            if [ -z "$NON_OVERVIEW" ] && [ -z "$README_NON_OV" ]; then
+              OLD_ALL=$(git show HEAD:assets/generated/stats/overview-dark.svg | sed -n 's/.*font-size="16" font-weight="700">\([^<]*\)<\/text>.*/\1/p')
+              NEW_ALL=$(sed -n 's/.*font-size="16" font-weight="700">\([^<]*\)<\/text>.*/\1/p' assets/generated/stats/overview-dark.svg)
+              OLD_REST=$(printf '%s\n' "$OLD_ALL" | tail -n +2)
+              NEW_REST=$(printf '%s\n' "$NEW_ALL" | tail -n +2)
+              OLD_COMMITS=$(printf '%s\n' "$OLD_ALL" | head -n1 | tr -d ',')
+              NEW_COMMITS=$(printf '%s\n' "$NEW_ALL" | head -n1 | tr -d ',')
+              if [ "$OLD_REST" = "$NEW_REST" ] && [ -n "$OLD_COMMITS" ] && [ -n "$NEW_COMMITS" ]; then
+                DELTA=$(( NEW_COMMITS > OLD_COMMITS ? NEW_COMMITS - OLD_COMMITS : OLD_COMMITS - NEW_COMMITS ))
+                if [ "$DELTA" -lt 15 ]; then
+                  echo "Skipping scheduled commit: only 1y commit count shifted by $DELTA (< 15)."
+                  exit 0
+                fi
+              fi
+            fi
           fi
           git commit -m "chore: refresh profile README"
           git push

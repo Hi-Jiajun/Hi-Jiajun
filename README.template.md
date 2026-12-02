@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-banner.svg" />
-  <img src="./assets/profile-banner-light.svg" alt="Hi-Jiajun profile banner" />
-</picture>
+{{ BANNER_SECTION }}
 
 <p>
 {{ QUICK_LINKS }}
@@ -21,6 +18,10 @@
 {{ ORIGINAL_CARDS }}
 
 {{ MORE_PROJECTS }}
+
+## 🤝 开源社区贡献 <sub>Upstream Contributions</sub>
+
+{{ UPSTREAM_SECTION }}
 
 ## 📊 研发遥测 <sub>Telemetry</sub>
 
@@ -41,7 +42,7 @@
 <div align="center">
 
 <details>
-<summary><b>☕ 请我喝杯咖啡 · Buy me a coffee (WeChat / Alipay)</b></summary>
+<summary><b>☕ 请我喝杯咖啡 / Buy me a coffee (WeChat / Alipay)</b></summary>
 
 <br/>
 

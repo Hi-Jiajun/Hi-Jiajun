@@ -95,10 +95,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--config", default="profile-data.yml")
     parser.add_argument("--template", default="README.template.md")
     parser.add_argument("--output", default="README.md")
+    parser.add_argument("--banner-dir", default="assets/generated/banner")
     parser.add_argument("--cards-dir", default="assets/generated/cards")
     parser.add_argument("--sponsors-dir", default="assets/generated/sponsors")
     parser.add_argument("--stats-dir", default="assets/generated/stats")
     parser.add_argument("--rss-file", default=None, help="Optional local RSS XML file path for offline testing")
+    parser.add_argument("--strict", action="store_true", help="Validate public showcase repos and forbid U+00B7")
     return parser.parse_args()
 
 
@@ -465,6 +467,97 @@ def render_project_cards_bento(
     return "\n\n".join(rows)
 
 
+def render_banner_svg(banner_cfg: dict[str, Any], theme_mode: str) -> str:
+    is_dark = theme_mode == "dark"
+    bg_stops = ("#060B14", "#0D1B2A", "#112A3E") if is_dark else ("#F8FAFC", "#EFF6FF", "#ECFEFF")
+    glow_a = ("#38BDF8", "0.18") if is_dark else ("#0284C7", "0.14")
+    glow_b = ("#2DD4BF", "0.12") if is_dark else ("#0D9488", "0.10")
+    dot_c = ("#94A3B8", "0.14") if is_dark else ("#0F172A", "0.08")
+    frame_stroke = 'stroke="#38BDF8" stroke-opacity="0.22"' if is_dark else 'stroke="#CBD5E1"'
+    pill_fill, pill_stroke, pill_dot, pill_txt = (
+        ("#0F2438", "#1E4B68", "#2DD4BF", "#93C5FD")
+        if is_dark
+        else ("#FFFFFF", "#CBD5E1", "#0D9488", "#0369A1")
+    )
+    title_c = "#F8FAFC" if is_dark else "#0F172A"
+    sub_c = "#38BDF8" if is_dark else "#0284C7"
+    h_en_c = "#E2E8F0" if is_dark else "#1E293B"
+    h_zh_c = "#94A3B8" if is_dark else "#475569"
+    panel_bg = 'fill="#0A1524" fill-opacity="0.92" stroke="#1E3A5F"' if is_dark else 'fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1"'
+    row_fill = "#112236" if is_dark else "#F8FAFC"
+    row_stroke_op = "0.35" if is_dark else "0.45"
+
+    pill_text = banner_cfg.get("pill", "PUBLIC WORKBENCH")
+    pill_w = max(310, int(len(pill_text) * 8.2 + 50))
+    layer_rows: list[str] = []
+    for idx, layer in enumerate(banner_cfg.get("layers", [])[:4]):
+        y = 38 + idx * 39
+        dot_hex = f"#{layer['color_dark'] if is_dark else layer['color_light']}"
+        proj_hex = f"#{layer['text_dark'] if is_dark else layer['text_light']}"
+        stroke_hex = f"#{layer['color_dark'] if is_dark else layer['color_light']}"
+        lvl_name = f"{layer['level']}  {layer['name']}"
+        layer_rows.append(
+            f'    <rect x="18" y="{y}" width="374" height="32" rx="8" fill="{row_fill}" stroke="{stroke_hex}" stroke-opacity="{row_stroke_op}"/>\n'
+            f'    <circle cx="34" cy="{y + 16}" r="4" fill="{dot_hex}"/>\n'
+            f'    <text x="48" y="{y + 20}" fill="{title_c}" font-family="{CARD_FONT_FAMILY}" font-size="12.5" font-weight="600">{escape(lvl_name)}</text>\n'
+            f'    <text x="378" y="{y + 20}" fill="{proj_hex}" font-family="{MONO_FONT_FAMILY}" font-size="11" text-anchor="end">{escape(layer["projects"])}</text>'
+        )
+
+    return f'''<svg width="1280" height="290" viewBox="0 0 1280 290" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{escape(banner_cfg.get('title', 'Profile banner'), quote=True)}">
+  <defs>
+    <linearGradient id="bg-{theme_mode}" x1="20" y1="10" x2="1260" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="{bg_stops[0]}"/>
+      <stop offset="0.55" stop-color="{bg_stops[1]}"/>
+      <stop offset="1" stop-color="{bg_stops[2]}"/>
+    </linearGradient>
+    <radialGradient id="glow-a-{theme_mode}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 65) rotate(155) scale(380 210)">
+      <stop stop-color="{glow_a[0]}" stop-opacity="{glow_a[1]}"/>
+      <stop offset="1" stop-color="{glow_a[0]}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-b-{theme_mode}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 250) rotate(25) scale(340 160)">
+      <stop stop-color="{glow_b[0]}" stop-opacity="{glow_b[1]}"/>
+      <stop offset="1" stop-color="{glow_b[0]}" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots-{theme_mode}" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="{dot_c[0]}" fill-opacity="{dot_c[1]}"/>
+    </pattern>
+  </defs>
+  <rect x="6" y="6" width="1268" height="278" rx="24" fill="url(#bg-{theme_mode})"/>
+  <rect x="6" y="6" width="1268" height="278" rx="24" fill="url(#glow-a-{theme_mode})"/>
+  <rect x="6" y="6" width="1268" height="278" rx="24" fill="url(#glow-b-{theme_mode})"/>
+  <rect x="6" y="6" width="1268" height="278" rx="24" fill="url(#dots-{theme_mode})"/>
+  <rect x="6.75" y="6.75" width="1266.5" height="276.5" rx="23.25" {frame_stroke} stroke-width="1.5"/>
+  <rect x="64" y="42" width="{pill_w}" height="28" rx="14" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>
+  <circle cx="82" cy="56" r="4" fill="{pill_dot}"/>
+  <text x="95" y="60.5" fill="{pill_txt}" font-family="{MONO_FONT_FAMILY}" font-size="12" font-weight="600" letter-spacing="1.1">{escape(pill_text)}</text>
+  <text x="64" y="130" fill="{title_c}" font-family="{CARD_FONT_FAMILY}" font-size="50" font-weight="800" letter-spacing="-0.5">{escape(banner_cfg.get("title", "Hi-Jiajun"))}<tspan fill="{sub_c}" font-size="25" font-weight="600">  {escape(banner_cfg.get("subtitle", ""))}</tspan></text>
+  <text x="64" y="176" fill="{h_en_c}" font-family="{CARD_FONT_FAMILY}" font-size="19.5" font-weight="600">{escape(banner_cfg.get("headline_en", ""))}</text>
+  <text x="64" y="210" fill="{h_zh_c}" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="15">{escape(banner_cfg.get("headline_zh", ""))}</text>
+  <text x="64" y="248" fill="#64748B" font-family="{MONO_FONT_FAMILY}" font-size="12.5">{escape(banner_cfg.get("tagline", ""))}</text>
+  <g transform="translate(806 34)">
+    <rect width="410" height="222" rx="18" {panel_bg} stroke-width="1.2"/>
+    <text x="20" y="26" fill="#64748B" font-family="{MONO_FONT_FAMILY}" font-size="10.5" font-weight="700" letter-spacing="1.4">{escape(banner_cfg.get("stack_title", "WORKBENCH ARCHITECTURE STACK"))}</text>
+{chr(10).join(layer_rows)}
+    <text x="20" y="207" fill="{sub_c}" font-family="{MONO_FONT_FAMILY}" font-size="12" font-weight="600">&gt;_ {escape(banner_cfg.get("domain", ""))}</text>
+    <text x="390" y="207" fill="#64748B" font-family="{MONO_FONT_FAMILY}" font-size="11" text-anchor="end">{escape(banner_cfg.get("domain_meta", ""))}</text>
+  </g>
+</svg>
+'''
+
+
+def render_banner_section(banner_cfg: dict[str, Any], banner_dir: Path) -> str:
+    dark_path = banner_dir / "banner-dark.svg"
+    light_path = banner_dir / "banner-light.svg"
+    dark_hash = write_if_changed(dark_path, render_banner_svg(banner_cfg, "dark"))
+    light_hash = write_if_changed(light_path, render_banner_svg(banner_cfg, "light"))
+    return (
+        "<picture>\n"
+        f'  <source media="(prefers-color-scheme: dark)" srcset="./{dark_path.as_posix()}?v={dark_hash}" />\n'
+        f'  <img src="./{light_path.as_posix()}?v={light_hash}" alt="Hi-Jiajun profile banner" />\n'
+        "</picture>"
+    )
+
+
 def render_projects_blocks(
     projects_cfg: dict[str, Any],
     repo_map: dict[str, dict[str, Any]],
@@ -502,7 +595,7 @@ def render_projects_blocks(
 
     lines = [
         "<details>",
-        f"<summary><b>更多开源与实验仓库 · More experiments ({len(more_entries)})</b></summary>\n",
+        f"<summary><b>更多开源与实验仓库 / More projects ({len(more_entries)})</b></summary>\n",
     ]
     for entry in more_entries:
         repo_name = entry["repo"]
@@ -565,7 +658,7 @@ def render_sponsor_card_svg(
     qr_mime: str,
 ) -> str:
     b64 = base64.b64encode(qr_bytes).decode("ascii")
-    label = f"{name_zh} · {name_en}"
+    label = f"{name_zh} / {name_en}"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 320" width="260" height="320" role="img" aria-label="{escape(name_en, quote=True)} QR code">
   <style>
     .card {{ fill: #FFFFFF; stroke: #cbd5e1; }}
@@ -738,7 +831,7 @@ def fetch_user_stats(
                 stargazerCount
               }
             }
-            originalRepos: repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100, orderBy: {field: PUSHED_AT, direction: DESC}) {
+            originalRepos: repositories(ownerAffiliations: OWNER, isFork: false, isArchived: false, privacy: PUBLIC, first: 100, orderBy: {field: PUSHED_AT, direction: DESC}) {
               totalCount
               nodes {
                 name
@@ -813,7 +906,7 @@ def fetch_user_stats(
 
     user_data, _ = github_request(f"https://api.github.com/users/{username}", token=token)
     repos = fetch_repositories(username, token=token)
-    orig_repos = [r for r in repos if not r.get("fork")]
+    orig_repos = [r for r in repos if not r.get("fork") and not r.get("archived")]
     lang_weights = {}
     for repo in orig_repos:
         if repo["name"] in exclude_repos:
@@ -928,7 +1021,7 @@ def render_overview_stats_svg(
   <text x="410" y="33" fill="{accent_c}" font-family="{MONO_FONT_FAMILY}" font-size="11" text-anchor="end">@{escape(username)}</text>
   <line x1="20" y1="45" x2="410" y2="45" stroke="{border}" stroke-opacity="0.7" />
 {chr(10).join(cells_svg)}
-  <text x="20" y="180" fill="{muted_c}" font-family="{CARD_FONT_FAMILY}" font-size="10.5">Public repositories · auto-synced via GitHub Actions</text>
+  <text x="20" y="180" fill="{muted_c}" font-family="{CARD_FONT_FAMILY}" font-size="10.5">Public repositories | auto-synced via GitHub Actions</text>
 </svg>
 '''
 
@@ -1053,6 +1146,169 @@ def render_template(template_text: str, values: dict[str, str]) -> str:
     return PLACEHOLDER_PATTERN.sub(replace, template_text)
 
 
+def fetch_upstream_prs(
+    username: str,
+    target_repos: set[str],
+    token: str | None = None,
+) -> dict[str, dict[str, int]]:
+    counts: dict[str, dict[str, int]] = {r.lower(): {"merged": 0, "open": 0} for r in target_repos}
+    if not target_repos:
+        return counts
+
+    if token:
+        query = """
+        query($login: String!, $after: String) {
+          user(login: $login) {
+            pullRequests(first: 100, after: $after, states: [MERGED, OPEN], orderBy: {field: UPDATED_AT, direction: DESC}) {
+              pageInfo { hasNextPage endCursor }
+              nodes {
+                state
+                repository {
+                  nameWithOwner
+                  isPrivate
+                }
+              }
+            }
+          }
+        }
+        """
+        cursor: str | None = None
+        ok = True
+        for _ in range(5):
+            try:
+                res, _ = github_request(
+                    "https://api.github.com/graphql",
+                    token=token,
+                    payload={"query": query, "variables": {"login": username, "after": cursor}},
+                )
+            except RuntimeError as exc:
+                print(f"Warning: GraphQL upstream PR query failed, falling back to REST: {exc}", file=sys.stderr)
+                ok = False
+                break
+            prs_obj = (res or {}).get("data", {}).get("user", {}).get("pullRequests")
+            if not prs_obj or (res or {}).get("errors"):
+                ok = False
+                break
+            for node in prs_obj.get("nodes", []):
+                repo_info = node.get("repository") or {}
+                if repo_info.get("isPrivate"):
+                    continue
+                nwo = (repo_info.get("nameWithOwner") or "").lower()
+                if nwo in counts:
+                    st = node.get("state")
+                    if st == "MERGED":
+                        counts[nwo]["merged"] += 1
+                    elif st == "OPEN":
+                        counts[nwo]["open"] += 1
+            page_info = prs_obj.get("pageInfo") or {}
+            if not page_info.get("hasNextPage"):
+                break
+            cursor = page_info.get("endCursor")
+        if ok:
+            return counts
+
+    for repo_slug in sorted(target_repos):
+        key = repo_slug.lower()
+        for state_key, gh_qual in (("merged", "is:merged"), ("open", "is:open")):
+            q = parse.quote(f"is:pr author:{username} repo:{repo_slug} {gh_qual}")
+            try:
+                res, _ = github_request(f"https://api.github.com/search/issues?q={q}&per_page=1", token=token)
+                if isinstance(res, dict) and "total_count" in res:
+                    counts[key][state_key] = int(res["total_count"])
+            except RuntimeError as exc:
+                print(f"Warning: upstream PR fallback failed for {repo_slug}: {exc}", file=sys.stderr)
+    return counts
+
+
+def render_upstream_section(
+    username: str,
+    upstream_cfg: dict[str, Any],
+    token: str | None = None,
+) -> str:
+    items = upstream_cfg.get("items", [])
+    if not items:
+        return "_暂无配置的上游贡献条目_"
+
+    target_repos = {r for item in items for r in item.get("repos", [])}
+    counts = fetch_upstream_prs(username, target_repos, token=token)
+
+    lines = [
+        "| 上游开源项目 | 技术方向 | PR 状态 | 核心合入与在审工作 |",
+        "| :--- | :--- | :--- | :--- |",
+    ]
+    for item in items:
+        repos: list[str] = item.get("repos", [])
+        if not repos:
+            continue
+        merged = sum(counts.get(r.lower(), {}).get("merged", 0) for r in repos)
+        open_n = sum(counts.get(r.lower(), {}).get("open", 0) for r in repos)
+
+        if len(repos) == 1:
+            r0 = repos[0]
+            repo_links = f"[`{r0}`](https://github.com/{r0})"
+            pr_url = f"https://github.com/{r0}/pulls?q={parse.quote(f'is:pr author:{username}')}"
+        else:
+            owner0 = repos[0].split("/")[0]
+            formatted: list[str] = []
+            for idx, r in enumerate(repos):
+                label = r if idx == 0 or not r.startswith(f"{owner0}/") else r.split("/", 1)[1]
+                formatted.append(f"[`{label}`](https://github.com/{r})")
+            repo_links = " + ".join(formatted)
+            repo_quals = " ".join(f"repo:{r}" for r in repos)
+            pr_url = f"https://github.com/pulls?q={parse.quote(f'is:pr author:{username} {repo_quals}')}"
+
+        badge_parts: list[str] = []
+        if merged > 0:
+            badge_parts.append(f"{merged} Merged")
+        if open_n > 0:
+            badge_parts.append(f"{open_n} Open")
+        status_label = " / ".join(badge_parts) if badge_parts else "Active"
+        pr_cell = f"[**{status_label}**]({pr_url})"
+        lines.append(f"| {repo_links} | `{item['domain']}` | {pr_cell} | {item['note_zh']} |")
+
+    return "\n".join(lines)
+
+
+def validate_strict(
+    config: dict[str, Any],
+    repo_map: dict[str, dict[str, Any]],
+    check_paths: list[Path],
+) -> None:
+    errors: list[str] = []
+    projects_cfg = config.get("projects", {})
+    entries: list[dict[str, Any]] = []
+    for cat in projects_cfg.get("categories", []):
+        entries.extend(cat.get("items", []))
+    entries.extend(projects_cfg.get("original", []))
+    entries.extend(projects_cfg.get("more", []))
+
+    for entry in entries:
+        name = entry["repo"]
+        repo = repo_map.get(name)
+        if not repo:
+            errors.append(f"Showcase repo '{name}' returned 404 or could not be fetched.")
+            continue
+        if repo.get("private"):
+            errors.append(f"Showcase repo '{name}' is private.")
+        if repo.get("archived") and not entry.get("allow_archived"):
+            errors.append(f"Showcase repo '{name}' is archived (set allow_archived: true if intentional).")
+
+    for p in check_paths:
+        if p.is_file():
+            files = [p]
+        elif p.is_dir():
+            files = sorted(p.rglob("*.svg"))
+        else:
+            continue
+        for f in files:
+            text = f.read_text(encoding="utf-8")
+            if "\u00b7" in text:
+                errors.append(f"Forbidden middle-dot character (U+00B7) found in {f}")
+
+    if errors:
+        raise RuntimeError("Strict validation failed:\n  - " + "\n  - ".join(errors))
+
+
 def collect_needed_repos(projects_cfg: dict[str, Any]) -> tuple[set[str], set[str]]:
     card_repos: set[str] = set()
     for cat in projects_cfg.get("categories", []):
@@ -1074,6 +1330,7 @@ def main() -> int:
     config_path = Path(args.config)
     template_path = Path(args.template)
     output_path = Path(args.output)
+    banner_dir = Path(args.banner_dir)
     cards_dir = Path(args.cards_dir)
     sponsors_dir = Path(args.sponsors_dir)
     stats_dir = Path(args.stats_dir)
@@ -1105,11 +1362,13 @@ def main() -> int:
     )
 
     values = {
+        "BANNER_SECTION": render_banner_section(config.get("banner", {}), banner_dir),
         "HEADER_INTRO_ZH": profile["header_intro_zh"],
         "HEADER_INTRO_EN": profile["header_intro_en"],
         "QUICK_LINKS": format_quick_links(profile),
         "ORIGINAL_CARDS": original_cards_html,
         "MORE_PROJECTS": more_projects_md,
+        "UPSTREAM_SECTION": render_upstream_section(username, config.get("upstream", {}), token=token),
         "BLOG_POSTS": format_blog_section(blog_posts, profile.get("blog_url")),
         "TOOLBOX_BADGES": format_toolbox_badges(config["toolbox"]),
         "SPONSOR_CARDS": render_sponsor_section(config["sponsor"]["methods"], sponsors_dir),
@@ -1121,6 +1380,13 @@ def main() -> int:
     output = AUTO_GENERATED_NOTICE + render_template(template_text, values)
     with output_path.open("w", encoding="utf-8", newline="\n") as fh:
         fh.write(output.rstrip() + "\n")
+
+    if args.strict:
+        validate_strict(
+            config,
+            repo_map,
+            [config_path, template_path, output_path, banner_dir, cards_dir, sponsors_dir, stats_dir],
+        )
 
     return 0
 

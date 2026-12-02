@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 148" width="216" height="148" role="img" aria-label="agy-computer-use">
+  <rect x="0.5" y="0.5" width="215" height="147" rx="16" fill="#161618" stroke="#2C2C2E" stroke-width="1" />
+  <text x="16" y="27" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="500">桌面沙箱</text>
+  <circle cx="198" cy="23" r="4" fill="#FFD60A" />
+  <text x="16" y="53" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="15" font-weight="600" letter-spacing="-0.2">agy-computer-use</text>
+  <text x="16" y="80" fill="#C7C7CC" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5">无头 Sway 零抢焦点</text>
+  <text x="16" y="100" fill="#C7C7CC" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5">Linux 桌面自动化</text>
+  <text x="16" y="132" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11">JavaScript</text>
+  <text x="200" y="132" fill="#8E8E93" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="10.5" text-anchor="end">12-02</text>
+</svg>

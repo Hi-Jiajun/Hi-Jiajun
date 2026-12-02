@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 256" width="390" height="256" role="img" aria-label="KiLiminal">
+  <rect x="0.5" y="0.5" width="389" height="255" rx="20" fill="#F5F5F7" stroke="#E5E5EA" stroke-width="1" />
+  <circle cx="27" cy="30" r="3" fill="#0066CC" />
+  <text x="37" y="34" fill="#86868B" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="500">四川眉山  /  系统与底层工程</text>
+  <text x="22" y="68" fill="#1D1D1F" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="26" font-weight="700" letter-spacing="-0.4">KiLiminal<tspan fill="#86868B" font-size="13.5" font-weight="400">  @Hi-Jiajun</tspan></text>
+  <text x="22" y="98" fill="#424245" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="13">关注网络转发、系统驱动与开发工具，</text>
+  <text x="22" y="119" fill="#424245" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="13">如实记录真机验证结果与未解边界。</text>
+  <rect x="18" y="138" width="173" height="48" rx="12" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1" />
+  <text x="30" y="159" fill="#1D1D1F" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="600">网络与网关</text>
+  <text x="30" y="176" fill="#86868B" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10.5">VPP PPPoE / eBPF</text>
+  <rect x="199" y="138" width="173" height="48" rx="12" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1" />
+  <text x="211" y="159" fill="#1D1D1F" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="600">内核与驱动</text>
+  <text x="211" y="176" fill="#86868B" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10.5">macOS IOKit / 10GbE</text>
+  <rect x="18" y="194" width="173" height="48" rx="12" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1" />
+  <text x="30" y="215" fill="#1D1D1F" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="600">终端与无线</text>
+  <text x="30" y="232" fill="#86868B" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10.5">XRING O1 / Wi-Fi 7</text>
+  <rect x="199" y="194" width="173" height="48" rx="12" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1" />
+  <text x="211" y="215" fill="#1D1D1F" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="600">工具与图形</text>
+  <text x="211" y="232" fill="#86868B" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10.5">Antigravity / Vulkan</text>
+</svg>

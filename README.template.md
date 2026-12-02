@@ -3,46 +3,31 @@
 {{ BANNER_SECTION }}
 
 <p>
-{{ QUICK_LINKS }}
-</p>
-
-<p>
-  {{ HEADER_INTRO_ZH }}<br/>
-  <sub>{{ HEADER_INTRO_EN }}</sub>
+  {{ QUICK_LINKS }}
 </p>
 
 </div>
 
-## 🔭 代表项目 <sub>Featured Workbench</sub>
+## 代表项目
 
-{{ ORIGINAL_CARDS }}
+{{ FEATURED_CARDS }}
 
 {{ MORE_PROJECTS }}
 
-## 🤝 开源社区贡献 <sub>Upstream Contributions</sub>
+## 参与的开源项目
 
 {{ UPSTREAM_SECTION }}
 
-## 📊 研发遥测 <sub>Telemetry</sub>
-
-<p align="center">
-{{ STATS_SECTION }}
-</p>
-
-## ✍️ 最新文章 <sub>Latest Writing</sub>
+## 近期文章
 
 {{ BLOG_POSTS }}
 
-## 🧰 技术与支持 <sub>Stack &amp; Sponsor</sub>
+## 代码与活跃度
 
-<p align="center">
-{{ TOOLBOX_BADGES }}
-</p>
-
-<div align="center">
+{{ STATS_SECTION }}
 
 <details>
-<summary><b>☕ 请我喝杯咖啡 / Buy me a coffee (WeChat / Alipay)</b></summary>
+<summary>赞赏支持（微信 / 支付宝）</summary>
 
 <br/>
 
@@ -50,11 +35,8 @@
 
 </details>
 
-</div>
-
 ---
 
 <p align="center">
-  {{ FOOTER_ZH }}<br/>
-  <sub>{{ FOOTER_EN }}</sub>
+  <sub>{{ FOOTER_ZH }}</sub>
 </p>

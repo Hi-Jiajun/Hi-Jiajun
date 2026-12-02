@@ -1,54 +1,21 @@
-<svg width="1280" height="290" viewBox="0 0 1280 290" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hi-Jiajun">
-  <defs>
-    <linearGradient id="bg-dark" x1="20" y1="10" x2="1260" y2="280" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#060B14"/>
-      <stop offset="0.55" stop-color="#0D1B2A"/>
-      <stop offset="1" stop-color="#112A3E"/>
-    </linearGradient>
-    <radialGradient id="glow-a-dark" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 65) rotate(155) scale(380 210)">
-      <stop stop-color="#38BDF8" stop-opacity="0.18"/>
-      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow-b-dark" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 250) rotate(25) scale(340 160)">
-      <stop stop-color="#2DD4BF" stop-opacity="0.12"/>
-      <stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="dots-dark" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#94A3B8" fill-opacity="0.14"/>
-    </pattern>
-  </defs>
-  <rect x="6" y="6" width="1268" height="278" rx="24" fill="url(#bg-dark)"/>
-  <rect x="6" y="6" width="1268" height="278" rx="24" fill="url(#glow-a-dark)"/>
-  <rect x="6" y="6" width="1268" height="278" rx="24" fill="url(#glow-b-dark)"/>
-  <rect x="6" y="6" width="1268" height="278" rx="24" fill="url(#dots-dark)"/>
-  <rect x="6.75" y="6.75" width="1266.5" height="276.5" rx="23.25" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/>
-  <rect x="64" y="42" width="310" height="28" rx="14" fill="#0F2438" stroke="#1E4B68" stroke-width="1"/>
-  <circle cx="82" cy="56" r="4" fill="#2DD4BF"/>
-  <text x="95" y="60.5" fill="#93C5FD" font-family="Cascadia Code, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.1">PUBLIC WORKBENCH | MEISHAN, CN</text>
-  <text x="64" y="130" fill="#F8FAFC" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="50" font-weight="800" letter-spacing="-0.5">Hi-Jiajun<tspan fill="#38BDF8" font-size="25" font-weight="600">  / KiLiminal</tspan></text>
-  <text x="64" y="176" fill="#E2E8F0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="19.5" font-weight="600">Systems, Kernel Drivers, Dataplane &amp; Agent Infra</text>
-  <text x="64" y="210" fill="#94A3B8" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="15">用户态数据面与 eBPF / macOS 与移动内核驱动 / Antigravity 智能体插件</text>
-  <text x="64" y="248" fill="#64748B" font-family="Cascadia Code, Consolas, monospace" font-size="12.5">Solo builder | Real-hardware benchmarks &amp; transparent boundaries</text>
-  <g transform="translate(806 34)">
-    <rect width="410" height="222" rx="18" fill="#0A1524" fill-opacity="0.92" stroke="#1E3A5F" stroke-width="1.2"/>
-    <text x="20" y="26" fill="#64748B" font-family="Cascadia Code, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.4">WORKBENCH ARCHITECTURE STACK</text>
-    <rect x="18" y="38" width="374" height="32" rx="8" fill="#112236" stroke="#F59E0B" stroke-opacity="0.35"/>
-    <circle cx="34" cy="54" r="4" fill="#F59E0B"/>
-    <text x="48" y="58" fill="#F8FAFC" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="600">L4  Antigravity &amp; MCP</text>
-    <text x="378" y="58" fill="#FBBF24" font-family="Cascadia Code, Consolas, monospace" font-size="11" text-anchor="end">control-tower / computer-use</text>
-    <rect x="18" y="77" width="374" height="32" rx="8" fill="#112236" stroke="#818CF8" stroke-opacity="0.35"/>
-    <circle cx="34" cy="93" r="4" fill="#818CF8"/>
-    <text x="48" y="97" fill="#F8FAFC" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="600">L3  GPU &amp; Media Compute</text>
-    <text x="378" y="97" fill="#A5B4FC" font-family="Cascadia Code, Consolas, monospace" font-size="11" text-anchor="end">metal-api-emulator</text>
-    <rect x="18" y="116" width="374" height="32" rx="8" fill="#112236" stroke="#38BDF8" stroke-opacity="0.35"/>
-    <circle cx="34" cy="132" r="4" fill="#38BDF8"/>
-    <text x="48" y="136" fill="#F8FAFC" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="600">L2  Dataplane &amp; Gateway</text>
-    <text x="378" y="136" fill="#7DD3FC" font-family="Cascadia Code, Consolas, monospace" font-size="11" text-anchor="end">VPP PPPoE / Landscape eBPF</text>
-    <rect x="18" y="155" width="374" height="32" rx="8" fill="#112236" stroke="#2DD4BF" stroke-opacity="0.35"/>
-    <circle cx="34" cy="171" r="4" fill="#2DD4BF"/>
-    <text x="48" y="175" fill="#F8FAFC" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="600">L1  Kernel, IOKit &amp; SoC</text>
-    <text x="378" y="175" fill="#5EEAD4" font-family="Cascadia Code, Consolas, monospace" font-size="11" text-anchor="end">MT792x / mlx4 / XRING O1</text>
-    <text x="20" y="207" fill="#38BDF8" font-family="Cascadia Code, Consolas, monospace" font-size="12" font-weight="600">&gt;_ https://hi-jiajun.github.io</text>
-    <text x="390" y="207" fill="#64748B" font-family="Cascadia Code, Consolas, monospace" font-size="11" text-anchor="end">RSS / ASTRO</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 206" width="880" height="206" role="img" aria-label="KiLiminal">
+  <rect x="0.5" y="0.5" width="879" height="205" rx="22" fill="#161618" stroke="#2C2C2E" stroke-width="1" />
+  <circle cx="42" cy="38" r="3.5" fill="#2997FF" />
+  <text x="54" y="42" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="500">四川眉山  /  系统与底层工程</text>
+  <text x="36" y="86" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="34" font-weight="700" letter-spacing="-0.6">KiLiminal<tspan fill="#8E8E93" font-size="15.5" font-weight="400">  @Hi-Jiajun</tspan></text>
+  <text x="36" y="124" fill="#C7C7CC" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="14">日常写用户态网络转发、操作系统内核驱动与开发辅助工具。</text>
+  <text x="36" y="148" fill="#C7C7CC" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="14">偏爱小而直接的方案，在真机上测通什么、还缺什么都会如实写清。</text>
+  <text x="36" y="180" fill="#2997FF" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="12.5" font-weight="500">hi-jiajun.github.io</text>
+  <rect x="504" y="24" width="164" height="74" rx="14" fill="#202024" stroke="#303036" stroke-width="1" />
+  <text x="520" y="55" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="13.5" font-weight="600">网络与网关</text>
+  <text x="520" y="76" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5">VPP PPPoE / eBPF</text>
+  <rect x="678" y="24" width="164" height="74" rx="14" fill="#202024" stroke="#303036" stroke-width="1" />
+  <text x="694" y="55" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="13.5" font-weight="600">内核与驱动</text>
+  <text x="694" y="76" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5">macOS IOKit / 10GbE</text>
+  <rect x="504" y="108" width="164" height="74" rx="14" fill="#202024" stroke="#303036" stroke-width="1" />
+  <text x="520" y="139" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="13.5" font-weight="600">终端与无线</text>
+  <text x="520" y="160" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5">XRING O1 / Wi-Fi 7</text>
+  <rect x="678" y="108" width="164" height="74" rx="14" fill="#202024" stroke="#303036" stroke-width="1" />
+  <text x="694" y="139" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="13.5" font-weight="600">工具与图形</text>
+  <text x="694" y="160" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5">Antigravity / Vulkan</text>
 </svg>

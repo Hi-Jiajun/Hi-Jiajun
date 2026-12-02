@@ -26,40 +26,66 @@ HTML_TAG_PATTERN = re.compile(r"<[^>]+>")
 AUTO_GENERATED_NOTICE = (
     "<!-- AUTO-GENERATED FROM README.template.md AND profile-data.yml. DO NOT EDIT DIRECTLY. -->\n"
 )
-CARD_FONT_FAMILY = "Segoe UI, Helvetica Neue, Arial, sans-serif"
-MONO_FONT_FAMILY = "Cascadia Code, Consolas, monospace"
-HTTP_TIMEOUT = 15  # seconds
+SANS_FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif'
+MONO_FONT = '"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace'
+HTTP_TIMEOUT = 15
 MAX_RETRY = 3
-MAX_PAGES = 20  # safety valve for pagination
+MAX_PAGES = 20
 
-DEFAULT_LANG_COLORS: dict[str, str] = {
-    "C++": "#F34B7D",
-    "C": "#64748B",
-    "Rust": "#DEA584",
-    "Python": "#3572A5",
-    "JavaScript": "#EAB308",
-    "TypeScript": "#3178C6",
-    "Shell": "#22C55E",
-    "Java": "#B07219",
-    "Svelte": "#FF3E00",
-    "Swift": "#F05138",
-    "Kotlin": "#A97BFF",
-    "Go": "#00ADD8",
-    "Astro": "#FF5A03",
-    "DTS": "#2DD4BF",
+APPLE_PALETTE: dict[str, dict[str, str]] = {
+    "light": {
+        "card_bg": "#F5F5F7",
+        "card_border": "#E5E5EA",
+        "tile_bg": "#FFFFFF",
+        "tile_border": "#E5E5EA",
+        "pill_bg": "#EAEAEF",
+        "text": "#1D1D1F",
+        "text_soft": "#424245",
+        "muted": "#86868B",
+        "accent": "#0066CC",
+        "track": "#E5E5EA",
+    },
+    "dark": {
+        "card_bg": "#161618",
+        "card_border": "#2C2C2E",
+        "tile_bg": "#202024",
+        "tile_border": "#303036",
+        "pill_bg": "#26262B",
+        "text": "#F5F5F7",
+        "text_soft": "#C7C7CC",
+        "muted": "#8E8E93",
+        "accent": "#2997FF",
+        "track": "#2C2C2E",
+    },
 }
 
-DARK_LANG_COLOR_OVERRIDES: dict[str, str] = {
-    "C": "#60A5FA",
-    "Python": "#38BDF8",
-    "Shell": "#4ADE80",
-    "JavaScript": "#FACC15",
-}
-
-LIGHT_LANG_COLOR_OVERRIDES: dict[str, str] = {
-    "C": "#475569",
-    "Shell": "#16A34A",
-    "JavaScript": "#CA8A04",
+LANG_PALETTE: dict[str, dict[str, str]] = {
+    "light": {
+        "C++": "#0066CC",
+        "C": "#5856D6",
+        "Rust": "#C95D1E",
+        "Python": "#248A3D",
+        "JavaScript": "#B28400",
+        "TypeScript": "#007AFF",
+        "Shell": "#636366",
+        "Java": "#A25823",
+        "Kotlin": "#7D57C1",
+        "Go": "#008299",
+        "DTS": "#0D8A7B",
+    },
+    "dark": {
+        "C++": "#409CFF",
+        "C": "#7D7AFF",
+        "Rust": "#FF9F0A",
+        "Python": "#30D158",
+        "JavaScript": "#FFD60A",
+        "TypeScript": "#5AC8FA",
+        "Shell": "#98989D",
+        "Java": "#E08955",
+        "Kotlin": "#BF5AF2",
+        "Go": "#64D2FF",
+        "DTS": "#5DE6D5",
+    },
 }
 
 MIME_BY_EXT = {
@@ -69,25 +95,6 @@ MIME_BY_EXT = {
     ".jpeg": "image/jpeg",
     ".gif": "image/gif",
 }
-
-# Crisp 16x16 Octicon vector paths (MIT licensed by GitHub Primer Octicons)
-OCTICON_REPO = (
-    "M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5"
-    "h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1"
-    "v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1"
-    "-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"
-)
-OCTICON_STAR = (
-    "M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751"
-    " 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28"
-    "l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"
-)
-OCTICON_FORK = (
-    "M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25"
-    " 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25"
-    " 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"
-    "m-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"
-)
 
 
 def parse_args() -> argparse.Namespace:
@@ -158,28 +165,24 @@ def github_request(
 def fetch_repositories(username: str, token: str | None = None) -> list[dict[str, Any]]:
     repos: list[dict[str, Any]] = []
     page = 1
-
     while page <= MAX_PAGES:
         url = f"https://api.github.com/users/{username}/repos?per_page=100&page={page}&sort=updated&type=owner"
-        data, _headers = github_request(url, token=token)
+        data, _ = github_request(url, token=token)
         if not data:
             break
         if not isinstance(data, list):
             raise RuntimeError(f"Unexpected GitHub API response: {data}")
-
         repos.extend(data)
         if len(data) < 100:
             break
         page += 1
-
     return repos
 
 
 def fetch_single_repo(username: str, repo_name: str, token: str | None = None) -> dict[str, Any] | None:
-    """Fetch metadata for a single repository. Returns None if not found."""
     url = f"https://api.github.com/repos/{username}/{repo_name}"
     try:
-        data, _headers = github_request(url, token=token)
+        data, _ = github_request(url, token=token)
         return data if isinstance(data, dict) else None
     except RuntimeError as exc:
         if "404" in str(exc):
@@ -194,203 +197,23 @@ def format_date(value: str | None) -> str:
     return dt.astimezone(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
 
 
-def make_theme_badge(
-    label: str,
-    message: str,
-    color_dark: str,
-    color_light: str,
-    logo: str | None = None,
-    logo_color_dark: str = "F8FAFC",
-    logo_color_light: str = "0D1B2A",
-    href: str | None = None,
-) -> str:
-    q_label = parse.quote(label.replace("-", "--"))
-    q_message = parse.quote(message.replace("-", "--"))
-    alt = escape(label, quote=True)
-
-    params_dark = ["labelColor=0D1B2A", "style=flat"]
-    params_light = ["labelColor=F0F6FC", "style=flat"]
-    if logo:
-        q_logo = parse.quote(logo)
-        params_dark.extend([f"logo={q_logo}", f"logoColor={logo_color_dark}"])
-        params_light.extend([f"logo={q_logo}", f"logoColor={logo_color_light}"])
-
-    dark_url = f"https://img.shields.io/badge/{q_label}-{q_message}-{color_dark}?{'&'.join(params_dark)}"
-    light_url = f"https://img.shields.io/badge/{q_label}-{q_message}-{color_light}?{'&'.join(params_light)}"
-    picture = (
-        f'<picture>'
-        f'<source media="(prefers-color-scheme: dark)" srcset="{dark_url}" />'
-        f'<img src="{light_url}" alt="{alt}" />'
-        f'</picture>'
-    )
-    if href:
-        return f'  <a href="{escape(href, quote=True)}">{picture}</a>'
-    return f"  {picture}"
-
-
-def format_quick_links(profile: dict[str, Any]) -> str:
-    links: list[str] = []
-    blog_url = profile.get("blog_url")
-    if blog_url:
-        blog_host = parse.urlparse(blog_url).netloc or blog_url
-        links.append(
-            make_theme_badge(
-                label="Blog",
-                message=blog_host,
-                color_dark="0369A1",
-                color_light="0284C7",
-                logo="astro",
-                logo_color_dark="38BDF8",
-                logo_color_light="FFFFFF",
-                href=blog_url,
-            )
-        )
-    bilibili_url = profile.get("bilibili_url")
-    if bilibili_url:
-        links.append(
-            make_theme_badge(
-                label="Bilibili",
-                message=profile.get("bilibili_label") or "Profile",
-                color_dark="BE185D",
-                color_light="FB7299",
-                logo="bilibili",
-                logo_color_dark="F9A8D4",
-                logo_color_light="FFFFFF",
-                href=bilibili_url,
-            )
-        )
-    rss_url = profile.get("rss_url")
-    if rss_url:
-        links.append(
-            make_theme_badge(
-                label="RSS",
-                message="feed",
-                color_dark="0F766E",
-                color_light="0D9488",
-                logo="rss",
-                logo_color_dark="2DD4BF",
-                logo_color_light="FFFFFF",
-                href=rss_url,
-            )
-        )
-    email = profile.get("email")
-    if email:
-        links.append(
-            make_theme_badge(
-                label="Email",
-                message=email,
-                color_dark="1E293B",
-                color_light="475569",
-                logo="maildotru",
-                logo_color_dark="38BDF8",
-                logo_color_light="FFFFFF",
-                href=f"mailto:{email}",
-            )
-        )
-    return "\n".join(links)
-
-
-def format_toolbox_badges(items: list[dict[str, str]]) -> str:
-    badges = []
-    for item in items:
-        badges.append(
-            make_theme_badge(
-                label=item["label"],
-                message=item["message"],
-                color_dark=item["color"],
-                color_light=item.get("color_light", item["color"]),
-                logo=item.get("logo"),
-                logo_color_dark=item.get("logo_color") or "F8FAFC",
-                logo_color_light=item.get("logo_color_light") or "0D1B2A",
-            )
-        )
-    return "\n".join(badges)
-
-
 def truncate(text: str, max_len: int) -> str:
     if len(text) <= max_len:
         return text
     return text[: max_len - 1].rstrip() + "…"
 
 
+def visual_width(text: str) -> float:
+    w = 0.0
+    for ch in text:
+        w += 1.0 if ord(ch) > 127 else 0.56
+    return w
+
+
 def resolve_lang_color(language: str, theme_mode: str) -> str:
     primary = language.split("/")[0].strip()
-    if theme_mode == "dark" and primary in DARK_LANG_COLOR_OVERRIDES:
-        return DARK_LANG_COLOR_OVERRIDES[primary]
-    if theme_mode == "light" and primary in LIGHT_LANG_COLOR_OVERRIDES:
-        return LIGHT_LANG_COLOR_OVERRIDES[primary]
-    return DEFAULT_LANG_COLORS.get(primary, "#38BDF8" if theme_mode == "dark" else "#0284C7")
-
-
-def render_card_svg(
-    repo_name: str,
-    category_label: str,
-    note_zh: str,
-    note_en: str,
-    language: str,
-    stars: int,
-    forks: int,
-    pushed: str,
-    theme_mode: str,
-    accent_hex: str,
-) -> str:
-    if theme_mode == "dark":
-        bg = "#0B1526"
-        border = "#1E3A5F"
-        pill_bg = "#112236"
-        title_c = "#F8FAFC"
-        zh_c = "#CBD5E1"
-        en_c = "#8B9BB4"
-        stats_c = "#94A3B8"
-    else:
-        bg = "#FFFFFF"
-        border = "#CBD5E1"
-        pill_bg = "#F1F5F9"
-        title_c = "#0F172A"
-        zh_c = "#334155"
-        en_c = "#64748B"
-        stats_c = "#475569"
-
-    accent = f"#{accent_hex.lstrip('#')}"
-    lang_dot = resolve_lang_color(language, theme_mode)
-    safe_slug = re.sub(r"[^A-Za-z0-9_-]", "-", repo_name)
-    clip_id = f"card-clip-{safe_slug}-{theme_mode}"
-
-    title = truncate(repo_name, 28)
-    zh = truncate(note_zh, 34)
-    en = truncate(note_en, 60)
-    pill_w = max(84, int(len(category_label) * 7.2 + 18))
-    lang_dot_x = round(412 - max(len(language) * 6.8, 14) - 10, 1)
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 148" width="430" height="148" role="img" aria-label="{escape(repo_name, quote=True)}">
-  <defs>
-    <clipPath id="{clip_id}">
-      <rect x="0.5" y="0.5" width="429" height="147" rx="14" />
-    </clipPath>
-  </defs>
-  <rect x="0.5" y="0.5" width="429" height="147" rx="14" fill="{bg}" stroke="{border}" stroke-width="1" />
-  <rect x="0" y="0" width="430" height="3.5" fill="{accent}" clip-path="url(#{clip_id})" />
-  <rect x="18" y="16" width="{pill_w}" height="20" rx="10" fill="{pill_bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="0.9" />
-  <text x="{18 + pill_w / 2:.1f}" y="29.5" fill="{accent}" font-family="{MONO_FONT_FAMILY}" font-size="10" font-weight="700" letter-spacing="0.7" text-anchor="middle">{escape(category_label)}</text>
-  <circle cx="{lang_dot_x}" cy="26" r="4.5" fill="{lang_dot}" />
-  <text x="412" y="29.5" fill="{stats_c}" font-family="{CARD_FONT_FAMILY}" font-size="11.5" font-weight="600" text-anchor="end">{escape(language)}</text>
-  <g transform="translate(18, 47)" fill="{accent}">
-    <path d="{OCTICON_REPO}" />
-  </g>
-  <text x="41" y="60.5" fill="{title_c}" font-family="{CARD_FONT_FAMILY}" font-size="18.5" font-weight="700">{escape(title)}</text>
-  <text x="18" y="86" fill="{zh_c}" font-family="{CARD_FONT_FAMILY}" font-size="12.8">{escape(zh)}</text>
-  <text x="18" y="106" fill="{en_c}" font-family="{CARD_FONT_FAMILY}" font-size="11">{escape(en)}</text>
-  <g transform="translate(18, 120) scale(0.82)" fill="{stats_c}">
-    <path d="{OCTICON_STAR}" />
-  </g>
-  <text x="35" y="130.5" fill="{stats_c}" font-family="{MONO_FONT_FAMILY}" font-size="11">{stars}</text>
-  <g transform="translate(72, 120) scale(0.82)" fill="{stats_c}">
-    <path d="{OCTICON_FORK}" />
-  </g>
-  <text x="88" y="130.5" fill="{stats_c}" font-family="{MONO_FONT_FAMILY}" font-size="11">{forks}</text>
-  <text x="412" y="130.5" fill="{en_c}" font-family="{MONO_FONT_FAMILY}" font-size="10.5" text-anchor="end">updated {escape(pushed)}</text>
-</svg>
-'''
+    palette = LANG_PALETTE["dark" if theme_mode == "dark" else "light"]
+    return palette.get(primary, APPLE_PALETTE[theme_mode]["accent"])
 
 
 def write_if_changed(path: Path, content: str) -> str:
@@ -403,159 +226,195 @@ def write_if_changed(path: Path, content: str) -> str:
     return digest
 
 
-def render_project_cards_bento(
-    entries: list[dict[str, str]],
-    repo_map: dict[str, dict[str, Any]],
-    cards_dir: Path,
-    username: str,
-    accent_dark: str,
-    accent_light: str,
-    default_tag: str = "ORIGINAL",
+def render_responsive_picture(
+    desktop_light: tuple[Path, str],
+    desktop_dark: tuple[Path, str],
+    mobile_light: tuple[Path, str],
+    mobile_dark: tuple[Path, str],
+    alt: str,
+    width: str,
 ) -> str:
-    cards: list[str] = []
-    for entry in entries:
-        repo_name = entry["repo"]
-        repo = repo_map.get(repo_name)
-        repo_url = repo["html_url"] if repo else f"https://github.com/{username}/{repo_name}"
-        language = entry.get("language") or (repo.get("language") if repo else None) or "—"
-        stars = int(repo.get("stargazers_count", 0)) if repo else 0
-        forks = int(repo.get("forks_count", 0)) if repo else 0
-        pushed = format_date(repo.get("pushed_at") if repo else None)
-        tag = entry.get("tag") or default_tag
-
-        dark_svg = render_card_svg(
-            repo_name=repo_name,
-            category_label=tag,
-            note_zh=entry["note_zh"],
-            note_en=entry["note_en"],
-            language=language,
-            stars=stars,
-            forks=forks,
-            pushed=pushed,
-            theme_mode="dark",
-            accent_hex=accent_dark,
-        )
-        light_svg = render_card_svg(
-            repo_name=repo_name,
-            category_label=tag,
-            note_zh=entry["note_zh"],
-            note_en=entry["note_en"],
-            language=language,
-            stars=stars,
-            forks=forks,
-            pushed=pushed,
-            theme_mode="light",
-            accent_hex=accent_light,
-        )
-
-        dark_path = cards_dir / f"{repo_name}-dark.svg"
-        light_path = cards_dir / f"{repo_name}-light.svg"
-        dark_hash = write_if_changed(dark_path, dark_svg)
-        light_hash = write_if_changed(light_path, light_svg)
-
-        cards.append(
-            f'  <a href="{escape(repo_url, quote=True)}"><picture>'
-            f'<source media="(prefers-color-scheme: dark)" srcset="./{dark_path.as_posix()}?v={dark_hash}" />'
-            f'<img width="430" src="./{light_path.as_posix()}?v={light_hash}" alt="{escape(repo_name, quote=True)}" />'
-            f'</picture></a>'
-        )
-
-    rows: list[str] = []
-    for i in range(0, len(cards), 2):
-        pair = "\n".join(cards[i : i + 2])
-        rows.append(f'<p align="center">\n{pair}\n</p>')
-    return "\n\n".join(rows)
-
-
-def render_banner_svg(banner_cfg: dict[str, Any], theme_mode: str) -> str:
-    is_dark = theme_mode == "dark"
-    bg_stops = ("#060B14", "#0D1B2A", "#112A3E") if is_dark else ("#F8FAFC", "#EFF6FF", "#ECFEFF")
-    glow_a = ("#38BDF8", "0.18") if is_dark else ("#0284C7", "0.14")
-    glow_b = ("#2DD4BF", "0.12") if is_dark else ("#0D9488", "0.10")
-    dot_c = ("#94A3B8", "0.14") if is_dark else ("#0F172A", "0.08")
-    frame_stroke = 'stroke="#38BDF8" stroke-opacity="0.22"' if is_dark else 'stroke="#CBD5E1"'
-    pill_fill, pill_stroke, pill_dot, pill_txt = (
-        ("#0F2438", "#1E4B68", "#2DD4BF", "#93C5FD")
-        if is_dark
-        else ("#FFFFFF", "#CBD5E1", "#0D9488", "#0369A1")
+    dl_p, dl_h = desktop_light
+    dd_p, dd_h = desktop_dark
+    ml_p, ml_h = mobile_light
+    md_p, md_h = mobile_dark
+    return (
+        f"<picture>"
+        f'<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./{md_p.as_posix()}?v={md_h}" />'
+        f'<source media="(max-width: 640px)" srcset="./{ml_p.as_posix()}?v={ml_h}" />'
+        f'<source media="(prefers-color-scheme: dark)" srcset="./{dd_p.as_posix()}?v={dd_h}" />'
+        f'<img width="{width}" src="./{dl_p.as_posix()}?v={dl_h}" alt="{escape(alt, quote=True)}" />'
+        f"</picture>"
     )
-    title_c = "#F8FAFC" if is_dark else "#0F172A"
-    sub_c = "#38BDF8" if is_dark else "#0284C7"
-    h_en_c = "#E2E8F0" if is_dark else "#1E293B"
-    h_zh_c = "#94A3B8" if is_dark else "#475569"
-    panel_bg = 'fill="#0A1524" fill-opacity="0.92" stroke="#1E3A5F"' if is_dark else 'fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1"'
-    row_fill = "#112236" if is_dark else "#F8FAFC"
-    row_stroke_op = "0.35" if is_dark else "0.45"
 
-    pill_text = banner_cfg.get("pill", "PUBLIC WORKBENCH")
-    pill_w = max(310, int(len(pill_text) * 8.2 + 50))
-    layer_rows: list[str] = []
-    for idx, layer in enumerate(banner_cfg.get("layers", [])[:4]):
-        y = 38 + idx * 39
-        dot_hex = f"#{layer['color_dark'] if is_dark else layer['color_light']}"
-        proj_hex = f"#{layer['text_dark'] if is_dark else layer['text_light']}"
-        stroke_hex = f"#{layer['color_dark'] if is_dark else layer['color_light']}"
-        lvl_name = f"{layer['level']}  {layer['name']}"
-        layer_rows.append(
-            f'    <rect x="18" y="{y}" width="374" height="32" rx="8" fill="{row_fill}" stroke="{stroke_hex}" stroke-opacity="{row_stroke_op}"/>\n'
-            f'    <circle cx="34" cy="{y + 16}" r="4" fill="{dot_hex}"/>\n'
-            f'    <text x="48" y="{y + 20}" fill="{title_c}" font-family="{CARD_FONT_FAMILY}" font-size="12.5" font-weight="600">{escape(lvl_name)}</text>\n'
-            f'    <text x="378" y="{y + 20}" fill="{proj_hex}" font-family="{MONO_FONT_FAMILY}" font-size="11" text-anchor="end">{escape(layer["projects"])}</text>'
+
+def format_quick_links(profile: dict[str, Any]) -> str:
+    items: list[tuple[str, str]] = []
+    if profile.get("blog_url"):
+        items.append(("个人博客", profile["blog_url"]))
+    if profile.get("projects_url"):
+        items.append(("全部项目", profile["projects_url"]))
+    if profile.get("bilibili_url"):
+        items.append(("Bilibili", profile["bilibili_url"]))
+    if profile.get("rss_url"):
+        items.append(("RSS 订阅", profile["rss_url"]))
+    if profile.get("email"):
+        items.append(("邮件联系", f"mailto:{profile['email']}"))
+    anchors = [f'<a href="{escape(url, quote=True)}">{escape(label)}</a>' for label, url in items]
+    return "&nbsp;&nbsp;/&nbsp;&nbsp;".join(anchors)
+
+
+def render_banner_desktop_svg(banner_cfg: dict[str, Any], theme_mode: str) -> str:
+    p = APPLE_PALETTE[theme_mode]
+    bio_lines = banner_cfg.get("bio_lines", [])[:2]
+    bio_svg = "\n".join(
+        f'  <text x="36" y="{124 + idx * 24}" fill="{p["text_soft"]}" font-family=\'{SANS_FONT}\' font-size="14">{escape(line)}</text>'
+        for idx, line in enumerate(bio_lines)
+    )
+
+    tiles_svg: list[str] = []
+    col_x = [504, 678]
+    row_y = [24, 108]
+    for idx, tile in enumerate(banner_cfg.get("tiles", [])[:4]):
+        tx = col_x[idx % 2]
+        ty = row_y[idx // 2]
+        tiles_svg.append(
+            f'  <rect x="{tx}" y="{ty}" width="164" height="74" rx="14" fill="{p["tile_bg"]}" stroke="{p["tile_border"]}" stroke-width="1" />\n'
+            f'  <text x="{tx + 16}" y="{ty + 31}" fill="{p["text"]}" font-family=\'{SANS_FONT}\' font-size="13.5" font-weight="600">{escape(tile["title"])}</text>\n'
+            f'  <text x="{tx + 16}" y="{ty + 52}" fill="{p["muted"]}" font-family=\'{SANS_FONT}\' font-size="11.5">{escape(tile["detail"])}</text>'
         )
 
-    return f'''<svg width="1280" height="290" viewBox="0 0 1280 290" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{escape(banner_cfg.get('title', 'Profile banner'), quote=True)}">
-  <defs>
-    <linearGradient id="bg-{theme_mode}" x1="20" y1="10" x2="1260" y2="280" gradientUnits="userSpaceOnUse">
-      <stop stop-color="{bg_stops[0]}"/>
-      <stop offset="0.55" stop-color="{bg_stops[1]}"/>
-      <stop offset="1" stop-color="{bg_stops[2]}"/>
-    </linearGradient>
-    <radialGradient id="glow-a-{theme_mode}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 65) rotate(155) scale(380 210)">
-      <stop stop-color="{glow_a[0]}" stop-opacity="{glow_a[1]}"/>
-      <stop offset="1" stop-color="{glow_a[0]}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow-b-{theme_mode}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 250) rotate(25) scale(340 160)">
-      <stop stop-color="{glow_b[0]}" stop-opacity="{glow_b[1]}"/>
-      <stop offset="1" stop-color="{glow_b[0]}" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="dots-{theme_mode}" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="{dot_c[0]}" fill-opacity="{dot_c[1]}"/>
-    </pattern>
-  </defs>
-  <rect x="6" y="6" width="1268" height="278" rx="24" fill="url(#bg-{theme_mode})"/>
-  <rect x="6" y="6" width="1268" height="278" rx="24" fill="url(#glow-a-{theme_mode})"/>
-  <rect x="6" y="6" width="1268" height="278" rx="24" fill="url(#glow-b-{theme_mode})"/>
-  <rect x="6" y="6" width="1268" height="278" rx="24" fill="url(#dots-{theme_mode})"/>
-  <rect x="6.75" y="6.75" width="1266.5" height="276.5" rx="23.25" {frame_stroke} stroke-width="1.5"/>
-  <rect x="64" y="42" width="{pill_w}" height="28" rx="14" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>
-  <circle cx="82" cy="56" r="4" fill="{pill_dot}"/>
-  <text x="95" y="60.5" fill="{pill_txt}" font-family="{MONO_FONT_FAMILY}" font-size="12" font-weight="600" letter-spacing="1.1">{escape(pill_text)}</text>
-  <text x="64" y="130" fill="{title_c}" font-family="{CARD_FONT_FAMILY}" font-size="50" font-weight="800" letter-spacing="-0.5">{escape(banner_cfg.get("title", "Hi-Jiajun"))}<tspan fill="{sub_c}" font-size="25" font-weight="600">  {escape(banner_cfg.get("subtitle", ""))}</tspan></text>
-  <text x="64" y="176" fill="{h_en_c}" font-family="{CARD_FONT_FAMILY}" font-size="19.5" font-weight="600">{escape(banner_cfg.get("headline_en", ""))}</text>
-  <text x="64" y="210" fill="{h_zh_c}" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="15">{escape(banner_cfg.get("headline_zh", ""))}</text>
-  <text x="64" y="248" fill="#64748B" font-family="{MONO_FONT_FAMILY}" font-size="12.5">{escape(banner_cfg.get("tagline", ""))}</text>
-  <g transform="translate(806 34)">
-    <rect width="410" height="222" rx="18" {panel_bg} stroke-width="1.2"/>
-    <text x="20" y="26" fill="#64748B" font-family="{MONO_FONT_FAMILY}" font-size="10.5" font-weight="700" letter-spacing="1.4">{escape(banner_cfg.get("stack_title", "WORKBENCH ARCHITECTURE STACK"))}</text>
-{chr(10).join(layer_rows)}
-    <text x="20" y="207" fill="{sub_c}" font-family="{MONO_FONT_FAMILY}" font-size="12" font-weight="600">&gt;_ {escape(banner_cfg.get("domain", ""))}</text>
-    <text x="390" y="207" fill="#64748B" font-family="{MONO_FONT_FAMILY}" font-size="11" text-anchor="end">{escape(banner_cfg.get("domain_meta", ""))}</text>
-  </g>
+    title = banner_cfg.get("title", "KiLiminal")
+    subtitle = banner_cfg.get("subtitle", "@Hi-Jiajun")
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 206" width="880" height="206" role="img" aria-label="{escape(title, quote=True)}">
+  <rect x="0.5" y="0.5" width="879" height="205" rx="22" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-width="1" />
+  <circle cx="42" cy="38" r="3.5" fill="{p["accent"]}" />
+  <text x="54" y="42" fill="{p["muted"]}" font-family='{SANS_FONT}' font-size="12.5" font-weight="500">{escape(banner_cfg.get("kicker", ""))}</text>
+  <text x="36" y="86" fill="{p["text"]}" font-family='{SANS_FONT}' font-size="34" font-weight="700" letter-spacing="-0.6">{escape(title)}<tspan fill="{p["muted"]}" font-size="15.5" font-weight="400">  {escape(subtitle)}</tspan></text>
+{bio_svg}
+  <text x="36" y="180" fill="{p["accent"]}" font-family='{MONO_FONT}' font-size="12.5" font-weight="500">{escape(banner_cfg.get("domain", ""))}</text>
+{chr(10).join(tiles_svg)}
+</svg>
+'''
+
+
+def render_banner_mobile_svg(banner_cfg: dict[str, Any], theme_mode: str) -> str:
+    p = APPLE_PALETTE[theme_mode]
+    bio_lines = banner_cfg.get("mobile_bio_lines") or banner_cfg.get("bio_lines", [])[:2]
+    bio_svg = "\n".join(
+        f'  <text x="22" y="{98 + idx * 21}" fill="{p["text_soft"]}" font-family=\'{SANS_FONT}\' font-size="13">{escape(line)}</text>'
+        for idx, line in enumerate(bio_lines[:2])
+    )
+
+    tiles_svg: list[str] = []
+    col_x = [18, 199]
+    row_y = [138, 194]
+    for idx, tile in enumerate(banner_cfg.get("tiles", [])[:4]):
+        tx = col_x[idx % 2]
+        ty = row_y[idx // 2]
+        tiles_svg.append(
+            f'  <rect x="{tx}" y="{ty}" width="173" height="48" rx="12" fill="{p["tile_bg"]}" stroke="{p["tile_border"]}" stroke-width="1" />\n'
+            f'  <text x="{tx + 12}" y="{ty + 21}" fill="{p["text"]}" font-family=\'{SANS_FONT}\' font-size="12.5" font-weight="600">{escape(tile["title"])}</text>\n'
+            f'  <text x="{tx + 12}" y="{ty + 38}" fill="{p["muted"]}" font-family=\'{SANS_FONT}\' font-size="10.5">{escape(tile["detail"])}</text>'
+        )
+
+    title = banner_cfg.get("title", "KiLiminal")
+    subtitle = banner_cfg.get("subtitle", "@Hi-Jiajun")
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 256" width="390" height="256" role="img" aria-label="{escape(title, quote=True)}">
+  <rect x="0.5" y="0.5" width="389" height="255" rx="20" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-width="1" />
+  <circle cx="27" cy="30" r="3" fill="{p["accent"]}" />
+  <text x="37" y="34" fill="{p["muted"]}" font-family='{SANS_FONT}' font-size="11.5" font-weight="500">{escape(banner_cfg.get("kicker", ""))}</text>
+  <text x="22" y="68" fill="{p["text"]}" font-family='{SANS_FONT}' font-size="26" font-weight="700" letter-spacing="-0.4">{escape(title)}<tspan fill="{p["muted"]}" font-size="13.5" font-weight="400">  {escape(subtitle)}</tspan></text>
+{bio_svg}
+{chr(10).join(tiles_svg)}
 </svg>
 '''
 
 
 def render_banner_section(banner_cfg: dict[str, Any], banner_dir: Path) -> str:
-    dark_path = banner_dir / "banner-dark.svg"
-    light_path = banner_dir / "banner-light.svg"
-    dark_hash = write_if_changed(dark_path, render_banner_svg(banner_cfg, "dark"))
-    light_hash = write_if_changed(light_path, render_banner_svg(banner_cfg, "light"))
-    return (
-        "<picture>\n"
-        f'  <source media="(prefers-color-scheme: dark)" srcset="./{dark_path.as_posix()}?v={dark_hash}" />\n'
-        f'  <img src="./{light_path.as_posix()}?v={light_hash}" alt="Hi-Jiajun profile banner" />\n'
-        "</picture>"
+    dl_p = banner_dir / "banner-light.svg"
+    dd_p = banner_dir / "banner-dark.svg"
+    ml_p = banner_dir / "banner-mobile-light.svg"
+    md_p = banner_dir / "banner-mobile-dark.svg"
+
+    dl_h = write_if_changed(dl_p, render_banner_desktop_svg(banner_cfg, "light"))
+    dd_h = write_if_changed(dd_p, render_banner_desktop_svg(banner_cfg, "dark"))
+    ml_h = write_if_changed(ml_p, render_banner_mobile_svg(banner_cfg, "light"))
+    md_h = write_if_changed(md_p, render_banner_mobile_svg(banner_cfg, "dark"))
+
+    return render_responsive_picture(
+        desktop_light=(dl_p, dl_h),
+        desktop_dark=(dd_p, dd_h),
+        mobile_light=(ml_p, ml_h),
+        mobile_dark=(md_p, md_h),
+        alt="KiLiminal (Hi-Jiajun)",
+        width="100%",
     )
+
+
+def render_card_desktop_svg(
+    repo_name: str,
+    category: str,
+    summary_lines: list[str],
+    language: str,
+    stars: int,
+    pushed: str,
+    theme_mode: str,
+) -> str:
+    p = APPLE_PALETTE[theme_mode]
+    lang_c = resolve_lang_color(language, theme_mode)
+    pill_w = max(62, int(visual_width(category) * 12.2 + 20))
+    lang_dot_x = round(400 - visual_width(language) * 11.5 - 9, 1)
+
+    lines_svg = "\n".join(
+        f'  <text x="20" y="{88 + idx * 21}" fill="{p["text_soft"]}" font-family=\'{SANS_FONT}\' font-size="13">{escape(line)}</text>'
+        for idx, line in enumerate(summary_lines[:2])
+    )
+    left_meta = f"★ {stars}" if stars > 0 else "原创开源"
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 148" width="420" height="148" role="img" aria-label="{escape(repo_name, quote=True)}">
+  <rect x="0.5" y="0.5" width="419" height="147" rx="18" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-width="1" />
+  <rect x="20" y="16" width="{pill_w}" height="22" rx="11" fill="{p["pill_bg"]}" />
+  <text x="{20 + pill_w / 2:.1f}" y="31" fill="{p["text_soft"]}" font-family='{SANS_FONT}' font-size="11.5" font-weight="500" text-anchor="middle">{escape(category)}</text>
+  <circle cx="{lang_dot_x}" cy="27" r="4" fill="{lang_c}" />
+  <text x="400" y="31" fill="{p["muted"]}" font-family='{SANS_FONT}' font-size="11.5" font-weight="500" text-anchor="end">{escape(language)}</text>
+  <text x="20" y="62" fill="{p["text"]}" font-family='{SANS_FONT}' font-size="17.5" font-weight="600" letter-spacing="-0.2">{escape(repo_name)}</text>
+{lines_svg}
+  <text x="20" y="133" fill="{p["muted"]}" font-family='{SANS_FONT}' font-size="11">{escape(left_meta)}</text>
+  <text x="400" y="133" fill="{p["muted"]}" font-family='{MONO_FONT}' font-size="10.5" text-anchor="end">{escape(pushed)}</text>
+</svg>
+'''
+
+
+def render_card_mobile_svg(
+    repo_name: str,
+    category: str,
+    mobile_lines: list[str],
+    language: str,
+    pushed: str,
+    theme_mode: str,
+) -> str:
+    p = APPLE_PALETTE[theme_mode]
+    lang_c = resolve_lang_color(language, theme_mode)
+    title_size = "15" if len(repo_name) <= 17 else ("13.4" if len(repo_name) <= 21 else "12.2")
+    short_lang = language.split("/")[0].strip()
+    short_date = pushed[5:] if len(pushed) >= 10 else pushed
+
+    lines_svg = "\n".join(
+        f'  <text x="16" y="{80 + idx * 20}" fill="{p["text_soft"]}" font-family=\'{SANS_FONT}\' font-size="12.5">{escape(line)}</text>'
+        for idx, line in enumerate(mobile_lines[:2])
+    )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 148" width="216" height="148" role="img" aria-label="{escape(repo_name, quote=True)}">
+  <rect x="0.5" y="0.5" width="215" height="147" rx="16" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-width="1" />
+  <text x="16" y="27" fill="{p["muted"]}" font-family='{SANS_FONT}' font-size="11" font-weight="500">{escape(category)}</text>
+  <circle cx="198" cy="23" r="4" fill="{lang_c}" />
+  <text x="16" y="53" fill="{p["text"]}" font-family='{SANS_FONT}' font-size="{title_size}" font-weight="600" letter-spacing="-0.2">{escape(repo_name)}</text>
+{lines_svg}
+  <text x="16" y="132" fill="{p["muted"]}" font-family='{SANS_FONT}' font-size="11">{escape(short_lang)}</text>
+  <text x="200" y="132" fill="{p["muted"]}" font-family='{MONO_FONT}' font-size="10.5" text-anchor="end">{escape(short_date)}</text>
+</svg>
+'''
 
 
 def render_projects_blocks(
@@ -564,63 +423,75 @@ def render_projects_blocks(
     cards_dir: Path,
     username: str,
 ) -> tuple[str, str]:
-    categories = projects_cfg.get("categories")
-    if categories:
-        sections: list[str] = []
-        for cat in categories:
-            heading = f"#### {cat['title_zh']} <sub>{cat['title_en']}</sub>"
-            bento_html = render_project_cards_bento(
-                cat["items"],
-                repo_map,
-                cards_dir,
-                username,
-                accent_dark=cat.get("accent_dark", "38BDF8"),
-                accent_light=cat.get("accent_light", "0284C7"),
-            )
-            sections.append(f"{heading}\n\n{bento_html}")
-        original_html = "\n\n".join(sections)
-    else:
-        original_html = render_project_cards_bento(
-            projects_cfg.get("original", []),
-            repo_map,
-            cards_dir,
-            username,
-            accent_dark="38BDF8",
-            accent_light="0284C7",
+    featured = projects_cfg.get("featured", [])
+    cards: list[str] = []
+    for entry in featured:
+        repo_name = entry["repo"]
+        repo = repo_map.get(repo_name)
+        repo_url = repo["html_url"] if repo else f"https://github.com/{username}/{repo_name}"
+        language = entry.get("language") or (repo.get("language") if repo else None) or "-"
+        stars = int(repo.get("stargazers_count", 0)) if repo else 0
+        pushed = format_date(repo.get("pushed_at") if repo else None)
+        cat = entry.get("category", "开源项目")
+        sum_lines = entry.get("summary_lines", [])
+        mob_lines = entry.get("mobile_lines") or sum_lines
+
+        dl_p = cards_dir / f"{repo_name}-light.svg"
+        dd_p = cards_dir / f"{repo_name}-dark.svg"
+        ml_p = cards_dir / f"{repo_name}-mobile-light.svg"
+        md_p = cards_dir / f"{repo_name}-mobile-dark.svg"
+
+        dl_h = write_if_changed(dl_p, render_card_desktop_svg(repo_name, cat, sum_lines, language, stars, pushed, "light"))
+        dd_h = write_if_changed(dd_p, render_card_desktop_svg(repo_name, cat, sum_lines, language, stars, pushed, "dark"))
+        ml_h = write_if_changed(ml_p, render_card_mobile_svg(repo_name, cat, mob_lines, language, pushed, "light"))
+        md_h = write_if_changed(md_p, render_card_mobile_svg(repo_name, cat, mob_lines, language, pushed, "dark"))
+
+        pic = render_responsive_picture(
+            desktop_light=(dl_p, dl_h),
+            desktop_dark=(dd_p, dd_h),
+            mobile_light=(ml_p, ml_h),
+            mobile_dark=(md_p, md_h),
+            alt=repo_name,
+            width="49%",
         )
+        cards.append(f'<a href="{escape(repo_url, quote=True)}">{pic}</a>')
+
+    rows: list[str] = []
+    for i in range(0, len(cards), 2):
+        pair = cards[i : i + 2]
+        rows.append("<p align=\"center\">\n  " + "&nbsp;".join(pair) + "\n</p>")
+    featured_html = "\n\n".join(rows)
 
     more_entries = projects_cfg.get("more", [])
     if not more_entries:
-        return original_html, ""
+        return featured_html, ""
 
     lines = [
         "<details>",
-        f"<summary><b>更多开源与实验仓库 / More projects ({len(more_entries)})</b></summary>\n",
+        f"<summary>更多仓库（{len(more_entries)}）</summary>\n",
     ]
     for entry in more_entries:
         repo_name = entry["repo"]
         repo = repo_map.get(repo_name)
         repo_url = repo["html_url"] if repo else f"https://github.com/{username}/{repo_name}"
         lang = entry.get("language") or (repo.get("language") if repo else None)
-        stars = int(repo.get("stargazers_count", 0)) if repo else 0
-        meta_parts = [p for p in [lang, f"⭐ {stars}" if stars else None] if p]
-        meta_suffix = f" ({', '.join(meta_parts)})" if meta_parts else ""
-        lines.append(f"- [`{repo_name}`]({repo_url}){meta_suffix} — {entry['note_zh']}")
+        meta_suffix = f" `{lang}`" if lang else ""
+        lines.append(f"- [{repo_name}]({repo_url}){meta_suffix}：{entry['note_zh']}")
     lines.append("\n</details>")
-    return original_html, "\n".join(lines)
+    return featured_html, "\n".join(lines)
 
 
 def prune_stale_cards(cards_dir: Path, expected_repos: set[str]) -> None:
     if not cards_dir.exists():
         return
-    expected_stems = {f"{repo}-dark" for repo in expected_repos} | {f"{repo}-light" for repo in expected_repos}
+    suffixes = ("-light", "-dark", "-mobile-light", "-mobile-dark")
+    expected_stems = {f"{repo}{suf}" for repo in expected_repos for suf in suffixes}
     for existing in cards_dir.glob("*.svg"):
         if existing.stem not in expected_stems:
             existing.unlink()
 
 
 def fetch_qr_image(url: str, cache_dir: Path | None = None) -> tuple[bytes, str]:
-    """Download a QR image with local caching to avoid redundant fetches."""
     if cache_dir:
         url_hash = hashlib.sha256(url.encode()).hexdigest()[:16]
         cache_path = cache_dir / url_hash
@@ -630,10 +501,7 @@ def fetch_qr_image(url: str, cache_dir: Path | None = None) -> tuple[bytes, str]
             if meta.get("url") == url:
                 return cache_path.read_bytes(), meta["content_type"]
 
-    req = request.Request(
-        url,
-        headers={"User-Agent": "Hi-Jiajun-profile-readme-generator"},
-    )
+    req = request.Request(url, headers={"User-Agent": "Hi-Jiajun-profile-readme-generator"})
     with request.urlopen(req, timeout=HTTP_TIMEOUT) as response:
         body = response.read()
         content_type = response.headers.get_content_type() or ""
@@ -645,38 +513,31 @@ def fetch_qr_image(url: str, cache_dir: Path | None = None) -> tuple[bytes, str]
         cache_dir.mkdir(parents=True, exist_ok=True)
         cache_path.write_bytes(body)
         meta_path.write_text(json.dumps({"url": url, "content_type": content_type}), encoding="utf-8")
-
     return body, content_type
 
 
-def render_sponsor_card_svg(
-    name_zh: str,
-    name_en: str,
-    brand_color: str,
-    brand_color_dark: str,
-    qr_bytes: bytes,
-    qr_mime: str,
-) -> str:
+def render_sponsor_card_svg(name_zh: str, name_en: str, qr_bytes: bytes, qr_mime: str) -> str:
     b64 = base64.b64encode(qr_bytes).decode("ascii")
-    label = f"{name_zh} / {name_en}"
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 320" width="260" height="320" role="img" aria-label="{escape(name_en, quote=True)} QR code">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 264" width="220" height="264" role="img" aria-label="{escape(name_en, quote=True)} QR code">
   <style>
-    .card {{ fill: #FFFFFF; stroke: #cbd5e1; }}
-    .title {{ fill: #{brand_color}; font-weight: 700; }}
+    .card {{ fill: #F5F5F7; stroke: #E5E5EA; }}
+    .qr-box {{ fill: #FFFFFF; }}
+    .title {{ fill: #1D1D1F; font-weight: 600; }}
     @media (prefers-color-scheme: dark) {{
-      .card {{ fill: #0B1526; stroke: #1E3A5F; }}
-      .title {{ fill: #{brand_color_dark}; }}
+      .card {{ fill: #161618; stroke: #2C2C2E; }}
+      .title {{ fill: #F5F5F7; }}
     }}
   </style>
-  <rect class="card" x="0.5" y="0.5" width="259" height="319" rx="14" stroke-width="1" />
-  <image href="data:{qr_mime};base64,{b64}" x="20" y="30" width="220" height="220" preserveAspectRatio="xMidYMid meet" />
-  <text x="130" y="290" class="title" text-anchor="middle" font-family="{CARD_FONT_FAMILY}" font-size="18">{escape(label)}</text>
+  <rect class="card" x="0.5" y="0.5" width="219" height="263" rx="18" stroke-width="1" />
+  <rect class="qr-box" x="20" y="20" width="180" height="180" rx="12" />
+  <image href="data:{qr_mime};base64,{b64}" x="28" y="28" width="164" height="164" preserveAspectRatio="xMidYMid meet" />
+  <text x="110" y="234" class="title" text-anchor="middle" font-family='{SANS_FONT}' font-size="14">{escape(name_zh)}</text>
 </svg>
 '''
 
 
 def render_sponsor_section(methods: list[dict[str, str]], sponsors_dir: Path) -> str:
-    cells: list[str] = []
+    imgs: list[str] = []
     expected: set[str] = set()
     qr_cache_dir = sponsors_dir / ".qr_cache"
     for method in methods:
@@ -686,16 +547,13 @@ def render_sponsor_section(methods: list[dict[str, str]], sponsors_dir: Path) ->
         svg = render_sponsor_card_svg(
             name_zh=method["name_zh"],
             name_en=method["name_en"],
-            brand_color=method["brand_color"],
-            brand_color_dark=method.get("brand_color_dark", method["brand_color"]),
             qr_bytes=qr_bytes,
             qr_mime=qr_mime,
         )
         card_path = sponsors_dir / f"{slug}.svg"
         card_hash = write_if_changed(card_path, svg)
-        img_src = f"./{card_path.as_posix()}?v={card_hash}"
-        cells.append(
-            f'<td align="center" width="50%"><img src="{img_src}" alt="{escape(method["name_en"], quote=True)} sponsor QR" /></td>'
+        imgs.append(
+            f'<img width="196" src="./{card_path.as_posix()}?v={card_hash}" alt="{escape(method["name_zh"], quote=True)}" />'
         )
 
     if sponsors_dir.exists():
@@ -703,7 +561,7 @@ def render_sponsor_section(methods: list[dict[str, str]], sponsors_dir: Path) ->
             if existing.stem not in expected:
                 existing.unlink()
 
-    return "<table>\n  <tr>\n    " + "\n    ".join(cells) + "\n  </tr>\n</table>"
+    return "<p align=\"center\">\n  " + "&nbsp;&nbsp;&nbsp;".join(imgs) + "\n</p>"
 
 
 def parse_rss_date(raw: str | None) -> str:
@@ -730,19 +588,12 @@ def clean_rss_text(raw: str | None) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def fetch_blog_posts(
-    rss_url: str | None,
-    rss_file: str | None = None,
-    limit: int = 5,
-) -> list[dict[str, str]]:
+def fetch_blog_posts(rss_url: str | None, rss_file: str | None = None, limit: int = 5) -> list[dict[str, str]]:
     raw_xml = ""
     if rss_file:
         raw_xml = Path(rss_file).read_text(encoding="utf-8")
     elif rss_url:
-        req = request.Request(
-            rss_url,
-            headers={"User-Agent": "Hi-Jiajun-profile-readme-generator"},
-        )
+        req = request.Request(rss_url, headers={"User-Agent": "Hi-Jiajun-profile-readme-generator"})
         try:
             with request.urlopen(req, timeout=HTTP_TIMEOUT) as response:
                 raw_xml = response.read().decode("utf-8")
@@ -763,387 +614,23 @@ def fetch_blog_posts(
         title = clean_rss_text(item.findtext("title"))
         link = (item.findtext("link") or "").strip()
         date_str = parse_rss_date(item.findtext("pubDate"))
-        desc = truncate(clean_rss_text(item.findtext("description")), 92)
-        categories = [clean_rss_text(c.text).lower() for c in item.findall("category") if c.text]
-        source = "ai" if "ai" in categories else ("manual" if "manual" in categories else "")
-        if title and link:
-            posts.append({"title": title, "link": link, "date": date_str, "desc": desc, "source": source})
-
-    if posts:
-        return posts
-
-    atom_ns = {"atom": "http://www.w3.org/2005/Atom"}
-    for entry in root.findall("./atom:entry", atom_ns)[:limit]:
-        title = clean_rss_text(entry.findtext("atom:title", default="", namespaces=atom_ns))
-        link_el = entry.find("atom:link", atom_ns)
-        link = (link_el.attrib.get("href", "") if link_el is not None else "").strip()
-        date_str = parse_rss_date(
-            entry.findtext("atom:published", default="", namespaces=atom_ns)
-            or entry.findtext("atom:updated", default="", namespaces=atom_ns)
-        )
-        desc = truncate(
-            clean_rss_text(entry.findtext("atom:summary", default="", namespaces=atom_ns)), 92
-        )
+        desc = truncate(clean_rss_text(item.findtext("description")), 78)
         if title and link:
             posts.append({"title": title, "link": link, "date": date_str, "desc": desc})
-
     return posts
 
 
 def format_blog_section(posts: list[dict[str, str]], blog_url: str | None) -> str:
     lines: list[str] = []
-    if posts:
-        for post in posts:
-            safe_title = post["title"].replace("[", "\\[").replace("]", "\\]")
-            src = post.get("source")
-            src_tag = " `AI`" if src == "ai" else (" `手写`" if src == "manual" else "")
-            desc_part = f" — {post['desc']}" if post["desc"] else ""
-            lines.append(f"- `{post['date']}`{src_tag} **[{safe_title}]({post['link']})**{desc_part}")
+    for post in posts:
+        safe_title = post["title"].replace("[", "\\[").replace("]", "\\]")
+        desc_part = f"：{post['desc']}" if post["desc"] else ""
+        lines.append(f"- `{post['date']}` [{safe_title}]({post['link']}){desc_part}")
     if blog_url:
-        host = parse.urlparse(blog_url).netloc or blog_url
         if lines:
             lines.append("")
-        lines.append(f"→ [进入博客浏览全部文章、项目矩阵与站内搜索 ({host})]({blog_url})")
-    return "\n".join(lines) if lines else "_暂无已同步的文章_"
-
-
-def fetch_user_stats(
-    username: str,
-    exclude_repos: set[str],
-    token: str | None = None,
-) -> dict[str, Any]:
-    """Fetch user metrics and language breakdown via GraphQL (with REST fallback)."""
-    if token:
-        query = """
-        query($login: String!) {
-          user(login: $login) {
-            name
-            login
-            followers { totalCount }
-            pullRequests { totalCount }
-            issues { totalCount }
-            contributionsCollection {
-              totalCommitContributions
-              totalRepositoriesWithContributedCommits
-            }
-            allPublicRepos: repositories(ownerAffiliations: OWNER, privacy: PUBLIC, first: 100) {
-              nodes {
-                stargazerCount
-              }
-            }
-            originalRepos: repositories(ownerAffiliations: OWNER, isFork: false, isArchived: false, privacy: PUBLIC, first: 100, orderBy: {field: PUSHED_AT, direction: DESC}) {
-              totalCount
-              nodes {
-                name
-                stargazerCount
-                forkCount
-                languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
-                  edges {
-                    size
-                    node {
-                      name
-                      color
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-        """
-        try:
-            data, _ = github_request(
-                "https://api.github.com/graphql",
-                token=token,
-                payload={"query": query, "variables": {"login": username}},
-            )
-        except RuntimeError as exc:
-            print(f"Warning: GraphQL stats query failed, falling back to REST: {exc}", file=sys.stderr)
-            data = None
-
-        if isinstance(data, dict) and data.get("data", {}).get("user") and not data.get("errors"):
-            user = data["data"]["user"]
-            total_stars = sum(int(n["stargazerCount"]) for n in user["allPublicRepos"]["nodes"])
-            orig_nodes = user["originalRepos"]["nodes"]
-            lang_weights: dict[str, float] = {}
-            lang_colors: dict[str, str] = {}
-
-            for node in orig_nodes:
-                if node["name"] in exclude_repos:
-                    continue
-                for edge in node["languages"]["edges"]:
-                    lang_name = edge["node"]["name"]
-                    size = int(edge["size"])
-                    if size <= 0:
-                        continue
-                    lang_weights[lang_name] = lang_weights.get(lang_name, 0.0) + math.sqrt(size)
-                    if edge["node"].get("color") and lang_name not in lang_colors:
-                        lang_colors[lang_name] = edge["node"]["color"]
-
-            return {
-                "display_name": user.get("name") or username,
-                "commits_1y": int(user["contributionsCollection"]["totalCommitContributions"]),
-                "contributed_to": int(user["contributionsCollection"]["totalRepositoriesWithContributedCommits"]),
-                "total_prs": int(user["pullRequests"]["totalCount"]),
-                "total_issues": int(user["issues"]["totalCount"]),
-                "total_stars": total_stars,
-                "original_repos": int(user["originalRepos"]["totalCount"]),
-                "followers": int(user["followers"]["totalCount"]),
-                "lang_weights": lang_weights,
-                "lang_colors": lang_colors,
-            }
-        if isinstance(data, dict) and data.get("errors"):
-            print(f"Warning: GraphQL returned errors, falling back to REST: {data['errors']}", file=sys.stderr)
-
-    def safe_search_count(url: str) -> int | None:
-        try:
-            res, _ = github_request(url, token=token)
-            if isinstance(res, dict) and "total_count" in res:
-                return int(res["total_count"])
-        except RuntimeError as exc:
-            print(f"Warning: REST search query failed ({url}): {exc}", file=sys.stderr)
-        return None
-
-    user_data, _ = github_request(f"https://api.github.com/users/{username}", token=token)
-    repos = fetch_repositories(username, token=token)
-    orig_repos = [r for r in repos if not r.get("fork") and not r.get("archived")]
-    lang_weights = {}
-    for repo in orig_repos:
-        if repo["name"] in exclude_repos:
-            continue
-        repo_langs: dict[str, int] | None = None
-        if token or len(orig_repos) <= 30:
-            try:
-                lang_res, _ = github_request(
-                    f"https://api.github.com/repos/{username}/{repo['name']}/languages",
-                    token=token,
-                )
-                if isinstance(lang_res, dict):
-                    repo_langs = lang_res
-            except RuntimeError:
-                repo_langs = None
-        if repo_langs:
-            for lang_name, size in repo_langs.items():
-                if int(size) > 0:
-                    lang_weights[lang_name] = lang_weights.get(lang_name, 0.0) + math.sqrt(int(size))
-        else:
-            lang = repo.get("language")
-            if lang:
-                lang_weights[lang] = lang_weights.get(lang, 0.0) + math.sqrt(max(repo.get("size", 1), 1) * 1024)
-
-    since_date = (datetime.now(timezone.utc) - timedelta(days=365)).strftime("%Y-%m-%d")
-    return {
-        "display_name": user_data.get("name") or username,
-        "commits_1y": safe_search_count(
-            f"https://api.github.com/search/commits?q={parse.quote(f'author:{username} committer-date:>={since_date}')}&per_page=1"
-        ),
-        "contributed_to": len(orig_repos),
-        "total_prs": safe_search_count(
-            f"https://api.github.com/search/issues?q={parse.quote(f'author:{username} type:pr')}&per_page=1"
-        ),
-        "total_issues": safe_search_count(
-            f"https://api.github.com/search/issues?q={parse.quote(f'author:{username} type:issue')}&per_page=1"
-        ),
-        "total_stars": sum(int(r.get("stargazers_count", 0)) for r in repos),
-        "original_repos": len(orig_repos),
-        "followers": int(user_data.get("followers", 0)),
-        "lang_weights": lang_weights,
-        "lang_colors": {},
-    }
-
-
-def compute_top_languages(
-    lang_weights: dict[str, float],
-    lang_colors: dict[str, str],
-    theme_key: str,
-    top_n: int = 6,
-) -> list[dict[str, Any]]:
-    sorted_items = sorted(lang_weights.items(), key=lambda kv: -kv[1])[:top_n]
-    total = sum(w for _, w in sorted_items)
-    if total <= 0:
-        return []
-
-    raw_pcts = [round((w / total) * 100.0, 1) for _, w in sorted_items]
-    diff = round(100.0 - sum(raw_pcts), 1)
-    if raw_pcts and diff != 0:
-        raw_pcts[0] = round(raw_pcts[0] + diff, 1)
-
-    overrides = DARK_LANG_COLOR_OVERRIDES if theme_key == "dark" else LIGHT_LANG_COLOR_OVERRIDES
-    results = []
-    for (name, _), pct in zip(sorted_items, raw_pcts):
-        color = overrides.get(name) or lang_colors.get(name) or DEFAULT_LANG_COLORS.get(name, "#38BDF8")
-        results.append({"name": name, "pct": pct, "color": color})
-    return results
-
-
-def render_overview_stats_svg(
-    stats: dict[str, Any],
-    username: str,
-    theme_cfg: dict[str, str],
-) -> str:
-    bg = f"#{theme_cfg['bg_color']}"
-    surface = f"#{theme_cfg['surface_color']}"
-    border = f"#{theme_cfg['border_color']}"
-    title_c = f"#{theme_cfg['title_color']}"
-    text_c = f"#{theme_cfg['text_color']}"
-    muted_c = f"#{theme_cfg['muted_color']}"
-    accent_c = f"#{theme_cfg['accent_color']}"
-
-    def fmt_num(val: int | None) -> str:
-        return f"{val:,}" if isinstance(val, int) else "—"
-
-    metrics = [
-        ("Commits (1y)", fmt_num(stats.get("commits_1y")), title_c),
-        ("Pull Requests", fmt_num(stats.get("total_prs")), accent_c),
-        ("Issues", fmt_num(stats.get("total_issues")), "#818CF8"),
-        ("Original Repos", fmt_num(stats.get("original_repos")), "#F59E0B"),
-        ("Total Stars", fmt_num(stats.get("total_stars")), title_c),
-        ("Contributed To", fmt_num(stats.get("contributed_to")), accent_c),
-    ]
-
-    cells_svg: list[str] = []
-    col_x = [20, 156, 292]
-    row_y = [60, 114]
-    for idx, (label, val, dot_c) in enumerate(metrics):
-        x = col_x[idx % 3]
-        y = row_y[idx // 3]
-        cells_svg.append(
-            f'  <rect x="{x}" y="{y}" width="118" height="46" rx="10" fill="{surface}" stroke="{border}" stroke-opacity="0.65" stroke-width="0.8" />\n'
-            f'  <circle cx="{x + 12}" cy="{y + 15}" r="3" fill="{dot_c}" />\n'
-            f'  <text x="{x + 20}" y="{y + 18.5}" fill="{muted_c}" font-family="{CARD_FONT_FAMILY}" font-size="10.5">{escape(label)}</text>\n'
-            f'  <text x="{x + 12}" y="{y + 38}" fill="{text_c}" font-family="{MONO_FONT_FAMILY}" font-size="16" font-weight="700">{escape(val)}</text>'
-        )
-
-    title_text = f"{stats.get('display_name') or username}'s GitHub Overview"
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 196" width="430" height="196" role="img" aria-label="{escape(title_text, quote=True)}">
-  <rect x="0.5" y="0.5" width="429" height="195" rx="14" fill="{bg}" stroke="{border}" stroke-width="1" />
-  <text x="20" y="33" fill="{title_c}" font-family="{CARD_FONT_FAMILY}" font-size="15.5" font-weight="700">{escape(title_text)}</text>
-  <text x="410" y="33" fill="{accent_c}" font-family="{MONO_FONT_FAMILY}" font-size="11" text-anchor="end">@{escape(username)}</text>
-  <line x1="20" y1="45" x2="410" y2="45" stroke="{border}" stroke-opacity="0.7" />
-{chr(10).join(cells_svg)}
-  <text x="20" y="180" fill="{muted_c}" font-family="{CARD_FONT_FAMILY}" font-size="10.5">Public repositories | auto-synced via GitHub Actions</text>
-</svg>
-'''
-
-
-def render_languages_stats_svg(
-    languages: list[dict[str, Any]],
-    theme_cfg: dict[str, str],
-    theme_key: str,
-) -> str:
-    bg = f"#{theme_cfg['bg_color']}"
-    border = f"#{theme_cfg['border_color']}"
-    title_c = f"#{theme_cfg['title_color']}"
-    text_c = f"#{theme_cfg['text_color']}"
-    muted_c = f"#{theme_cfg['muted_color']}"
-    track_c = f"#{theme_cfg['track_color']}"
-
-    bar_x = 20
-    bar_y = 58
-    bar_w = 390
-    bar_h = 10
-    clip_id = f"lang-bar-clip-{theme_key}"
-
-    segments: list[str] = []
-    cursor_x = float(bar_x)
-    for idx, item in enumerate(languages):
-        seg_w = (bar_w - (cursor_x - bar_x)) if idx == len(languages) - 1 else (bar_w * item["pct"] / 100.0)
-        if seg_w <= 0:
-            continue
-        segments.append(
-            f'    <rect x="{cursor_x:.2f}" y="{bar_y}" width="{seg_w:.2f}" height="{bar_h}" fill="{escape(item["color"], quote=True)}" />'
-        )
-        cursor_x += seg_w
-
-    legend: list[str] = []
-    col_x = [20, 224]
-    row_y = [96, 122, 148]
-    for idx, item in enumerate(languages):
-        col = idx % 2
-        row = idx // 2
-        if row >= len(row_y):
-            break
-        x = col_x[col]
-        y = row_y[row]
-        legend.append(
-            f'  <circle cx="{x + 5}" cy="{y - 4}" r="4.5" fill="{escape(item["color"], quote=True)}" />\n'
-            f'  <text x="{x + 16}" y="{y}" fill="{text_c}" font-family="{CARD_FONT_FAMILY}" font-size="12.5" font-weight="600">{escape(item["name"])}</text>\n'
-            f'  <text x="{x + 186}" y="{y}" fill="{muted_c}" font-family="{MONO_FONT_FAMILY}" font-size="11.5" text-anchor="end">{item["pct"]:.1f}%</text>'
-        )
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 196" width="430" height="196" role="img" aria-label="Most Used Languages">
-  <defs>
-    <clipPath id="{clip_id}">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" />
-    </clipPath>
-  </defs>
-  <rect x="0.5" y="0.5" width="429" height="195" rx="14" fill="{bg}" stroke="{border}" stroke-width="1" />
-  <text x="20" y="33" fill="{title_c}" font-family="{CARD_FONT_FAMILY}" font-size="15.5" font-weight="700">Most Used Languages</text>
-  <text x="410" y="33" fill="{muted_c}" font-family="{MONO_FONT_FAMILY}" font-size="10.5" text-anchor="end">sqrt-weighted</text>
-  <line x1="20" y1="45" x2="410" y2="45" stroke="{border}" stroke-opacity="0.7" />
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" fill="{track_c}" />
-  <g clip-path="url(#{clip_id})">
-{chr(10).join(segments)}
-  </g>
-{chr(10).join(legend)}
-  <text x="20" y="180" fill="{muted_c}" font-family="{CARD_FONT_FAMILY}" font-size="10.5">Excludes forked &amp; asset-hosting repositories</text>
-</svg>
-'''
-
-
-def render_stats_section(
-    username: str,
-    stats_config: dict[str, Any],
-    stats_dir: Path,
-    token: str | None = None,
-) -> str:
-    exclude_repos = set(stats_config.get("exclude_repos", []))
-    user_stats = fetch_user_stats(username, exclude_repos, token=token)
-    top_langs_dark = compute_top_languages(user_stats["lang_weights"], user_stats["lang_colors"], "dark", top_n=6)
-    top_langs_light = compute_top_languages(user_stats["lang_weights"], user_stats["lang_colors"], "light", top_n=6)
-
-    dark_cfg = stats_config["dark"]
-    light_cfg = stats_config["light"]
-
-    overview_dark_path = stats_dir / "overview-dark.svg"
-    overview_light_path = stats_dir / "overview-light.svg"
-    langs_dark_path = stats_dir / "languages-dark.svg"
-    langs_light_path = stats_dir / "languages-light.svg"
-
-    ov_dark_hash = write_if_changed(overview_dark_path, render_overview_stats_svg(user_stats, username, dark_cfg))
-    ov_light_hash = write_if_changed(overview_light_path, render_overview_stats_svg(user_stats, username, light_cfg))
-    lg_dark_hash = write_if_changed(langs_dark_path, render_languages_stats_svg(top_langs_dark, dark_cfg, "dark"))
-    lg_light_hash = write_if_changed(langs_light_path, render_languages_stats_svg(top_langs_light, light_cfg, "light"))
-
-    overview_picture = (
-        f'<picture>'
-        f'<source media="(prefers-color-scheme: dark)" srcset="./{overview_dark_path.as_posix()}?v={ov_dark_hash}" />'
-        f'<img width="430" src="./{overview_light_path.as_posix()}?v={ov_light_hash}" alt="GitHub overview stats" />'
-        f'</picture>'
-    )
-    langs_picture = (
-        f'<picture>'
-        f'<source media="(prefers-color-scheme: dark)" srcset="./{langs_dark_path.as_posix()}?v={lg_dark_hash}" />'
-        f'<img width="430" src="./{langs_light_path.as_posix()}?v={lg_light_hash}" alt="Most used languages" />'
-        f'</picture>'
-    )
-
-    return f"  {overview_picture}\n  {langs_picture}"
-
-
-def render_template(template_text: str, values: dict[str, str]) -> str:
-    template_keys = set(PLACEHOLDER_PATTERN.findall(template_text))
-    unused = set(values.keys()) - template_keys
-    if unused:
-        print(f"Warning: values provided but not used in template: {', '.join(sorted(unused))}", file=sys.stderr)
-
-    def replace(match: re.Match[str]) -> str:
-        key = match.group(1)
-        if key not in values:
-            raise KeyError(f"Missing template value for {key}")
-        return values[key]
-
-    return PLACEHOLDER_PATTERN.sub(replace, template_text)
+        lines.append(f"[查看全部文章]({blog_url}/posts/)")
+    return "\n".join(lines) if lines else "暂无文章"
 
 
 def fetch_upstream_prs(
@@ -1227,15 +714,12 @@ def render_upstream_section(
 ) -> str:
     items = upstream_cfg.get("items", [])
     if not items:
-        return "_暂无配置的上游贡献条目_"
+        return ""
 
     target_repos = {r for item in items for r in item.get("repos", [])}
     counts = fetch_upstream_prs(username, target_repos, token=token)
 
-    lines = [
-        "| 上游开源项目 | 技术方向 | PR 状态 | 核心合入与在审工作 |",
-        "| :--- | :--- | :--- | :--- |",
-    ]
+    lines: list[str] = []
     for item in items:
         repos: list[str] = item.get("repos", [])
         if not repos:
@@ -1245,28 +729,344 @@ def render_upstream_section(
 
         if len(repos) == 1:
             r0 = repos[0]
-            repo_links = f"[`{r0}`](https://github.com/{r0})"
+            repo_links = f"[{r0}](https://github.com/{r0})"
             pr_url = f"https://github.com/{r0}/pulls?q={parse.quote(f'is:pr author:{username}')}"
         else:
             owner0 = repos[0].split("/")[0]
             formatted: list[str] = []
             for idx, r in enumerate(repos):
                 label = r if idx == 0 or not r.startswith(f"{owner0}/") else r.split("/", 1)[1]
-                formatted.append(f"[`{label}`](https://github.com/{r})")
-            repo_links = " + ".join(formatted)
+                formatted.append(f"[{label}](https://github.com/{r})")
+            repo_links = " / ".join(formatted)
             repo_quals = " ".join(f"repo:{r}" for r in repos)
             pr_url = f"https://github.com/pulls?q={parse.quote(f'is:pr author:{username} {repo_quals}')}"
 
         badge_parts: list[str] = []
         if merged > 0:
-            badge_parts.append(f"{merged} Merged")
+            badge_parts.append(f"{merged} 已合并")
         if open_n > 0:
-            badge_parts.append(f"{open_n} Open")
-        status_label = " / ".join(badge_parts) if badge_parts else "Active"
-        pr_cell = f"[**{status_label}**]({pr_url})"
-        lines.append(f"| {repo_links} | `{item['domain']}` | {pr_cell} | {item['note_zh']} |")
+            badge_parts.append(f"{open_n} 在审")
+        status_label = "，".join(badge_parts) if badge_parts else "参与维护"
+        lines.append(f"- **{repo_links}**（[{status_label}]({pr_url})）：{item['note_zh']}")
 
     return "\n".join(lines)
+
+
+def fetch_user_stats(
+    username: str,
+    exclude_repos: set[str],
+    token: str | None = None,
+) -> dict[str, Any]:
+    if token:
+        query = """
+        query($login: String!) {
+          user(login: $login) {
+            name
+            login
+            pullRequests { totalCount }
+            issues { totalCount }
+            contributionsCollection {
+              totalCommitContributions
+              totalRepositoriesWithContributedCommits
+            }
+            allPublicRepos: repositories(ownerAffiliations: OWNER, privacy: PUBLIC, first: 100) {
+              nodes { stargazerCount }
+            }
+            originalRepos: repositories(ownerAffiliations: OWNER, isFork: false, isArchived: false, privacy: PUBLIC, first: 100, orderBy: {field: PUSHED_AT, direction: DESC}) {
+              totalCount
+              nodes {
+                name
+                languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
+                  edges {
+                    size
+                    node { name color }
+                  }
+                }
+              }
+            }
+          }
+        }
+        """
+        try:
+            data, _ = github_request(
+                "https://api.github.com/graphql",
+                token=token,
+                payload={"query": query, "variables": {"login": username}},
+            )
+        except RuntimeError as exc:
+            print(f"Warning: GraphQL stats query failed, falling back to REST: {exc}", file=sys.stderr)
+            data = None
+
+        if isinstance(data, dict) and data.get("data", {}).get("user") and not data.get("errors"):
+            user = data["data"]["user"]
+            total_stars = sum(int(n["stargazerCount"]) for n in user["allPublicRepos"]["nodes"])
+            lang_weights: dict[str, float] = {}
+            for node in user["originalRepos"]["nodes"]:
+                if node["name"] in exclude_repos:
+                    continue
+                for edge in node["languages"]["edges"]:
+                    lang_name = edge["node"]["name"]
+                    size = int(edge["size"])
+                    if size > 0:
+                        lang_weights[lang_name] = lang_weights.get(lang_name, 0.0) + math.sqrt(size)
+
+            return {
+                "commits_1y": int(user["contributionsCollection"]["totalCommitContributions"]),
+                "contributed_to": int(user["contributionsCollection"]["totalRepositoriesWithContributedCommits"]),
+                "total_prs": int(user["pullRequests"]["totalCount"]),
+                "total_issues": int(user["issues"]["totalCount"]),
+                "total_stars": total_stars,
+                "original_repos": int(user["originalRepos"]["totalCount"]),
+                "lang_weights": lang_weights,
+            }
+
+    repos = fetch_repositories(username, token=token)
+    orig_repos = [r for r in repos if not r.get("fork") and not r.get("archived")]
+    lang_weights = {}
+    for repo in orig_repos:
+        if repo["name"] in exclude_repos:
+            continue
+        lang = repo.get("language")
+        if lang:
+            lang_weights[lang] = lang_weights.get(lang, 0.0) + math.sqrt(max(repo.get("size", 1), 1) * 1024)
+
+    return {
+        "commits_1y": None,
+        "contributed_to": len(orig_repos),
+        "total_prs": None,
+        "total_issues": None,
+        "total_stars": sum(int(r.get("stargazers_count", 0)) for r in repos),
+        "original_repos": len(orig_repos),
+        "lang_weights": lang_weights,
+    }
+
+
+def compute_top_languages(lang_weights: dict[str, float], theme_mode: str, top_n: int = 6) -> list[dict[str, Any]]:
+    sorted_items = sorted(lang_weights.items(), key=lambda kv: -kv[1])[:top_n]
+    total = sum(w for _, w in sorted_items)
+    if total <= 0:
+        return []
+    raw_pcts = [round((w / total) * 100.0, 1) for _, w in sorted_items]
+    diff = round(100.0 - sum(raw_pcts), 1)
+    if raw_pcts and diff != 0:
+        raw_pcts[0] = round(raw_pcts[0] + diff, 1)
+
+    results = []
+    for (name, _), pct in zip(sorted_items, raw_pcts):
+        results.append({"name": name, "pct": pct, "color": resolve_lang_color(name, theme_mode)})
+    return results
+
+
+def render_overview_desktop_svg(stats: dict[str, Any], theme_mode: str) -> str:
+    p = APPLE_PALETTE[theme_mode]
+    fmt = lambda v: f"{v:,}" if isinstance(v, int) else "-"
+    metrics = [
+        ("近一年提交", fmt(stats.get("commits_1y"))),
+        ("Pull Requests", fmt(stats.get("total_prs"))),
+        ("公开原创库", fmt(stats.get("original_repos"))),
+        ("参与仓库", fmt(stats.get("contributed_to"))),
+        ("Issues", fmt(stats.get("total_issues"))),
+        ("Star 总数", fmt(stats.get("total_stars"))),
+    ]
+
+    cells: list[str] = []
+    col_x = [20, 152, 284]
+    row_y = [52, 110]
+    for idx, (label, val) in enumerate(metrics):
+        x = col_x[idx % 3]
+        y = row_y[idx // 3]
+        cells.append(
+            f'  <rect x="{x}" y="{y}" width="116" height="48" rx="12" fill="{p["tile_bg"]}" stroke="{p["tile_border"]}" stroke-width="1" />\n'
+            f'  <text x="{x + 12}" y="{y + 19}" fill="{p["muted"]}" font-family=\'{SANS_FONT}\' font-size="11">{escape(label)}</text>\n'
+            f'  <text x="{x + 12}" y="{y + 39}" fill="{p["text"]}" font-family=\'{MONO_FONT}\' font-size="15.5" font-weight="600">{escape(val)}</text>'
+        )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" width="420" height="176" role="img" aria-label="代码与协作概览">
+  <rect x="0.5" y="0.5" width="419" height="175" rx="18" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-width="1" />
+  <text x="20" y="34" fill="{p["text"]}" font-family='{SANS_FONT}' font-size="15" font-weight="600">代码与协作</text>
+  <text x="400" y="34" fill="{p["muted"]}" font-family='{SANS_FONT}' font-size="11" text-anchor="end">自动同步</text>
+{chr(10).join(cells)}
+</svg>
+'''
+
+
+def render_overview_mobile_svg(stats: dict[str, Any], theme_mode: str) -> str:
+    p = APPLE_PALETTE[theme_mode]
+    fmt = lambda v: f"{v:,}" if isinstance(v, int) else "-"
+    metrics = [
+        ("近一年提交", fmt(stats.get("commits_1y"))),
+        ("Pull Requests", fmt(stats.get("total_prs"))),
+        ("公开原创库", fmt(stats.get("original_repos"))),
+        ("参与仓库", fmt(stats.get("contributed_to"))),
+    ]
+
+    cells: list[str] = []
+    col_x = [14, 112]
+    row_y = [48, 108]
+    for idx, (label, val) in enumerate(metrics):
+        x = col_x[idx % 2]
+        y = row_y[idx // 2]
+        cells.append(
+            f'  <rect x="{x}" y="{y}" width="90" height="50" rx="11" fill="{p["tile_bg"]}" stroke="{p["tile_border"]}" stroke-width="1" />\n'
+            f'  <text x="{x + 10}" y="{y + 19}" fill="{p["muted"]}" font-family=\'{SANS_FONT}\' font-size="10.5">{escape(label)}</text>\n'
+            f'  <text x="{x + 10}" y="{y + 40}" fill="{p["text"]}" font-family=\'{MONO_FONT}\' font-size="15" font-weight="600">{escape(val)}</text>'
+        )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 176" width="216" height="176" role="img" aria-label="代码与协作">
+  <rect x="0.5" y="0.5" width="215" height="175" rx="16" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-width="1" />
+  <text x="16" y="31" fill="{p["text"]}" font-family='{SANS_FONT}' font-size="14" font-weight="600">代码与协作</text>
+{chr(10).join(cells)}
+</svg>
+'''
+
+
+def render_languages_desktop_svg(languages: list[dict[str, Any]], theme_mode: str) -> str:
+    p = APPLE_PALETTE[theme_mode]
+    bar_x, bar_y, bar_w, bar_h = 20, 52, 380, 9
+    clip_id = f"lang-clip-{theme_mode}"
+
+    segments: list[str] = []
+    cursor_x = float(bar_x)
+    for idx, item in enumerate(languages):
+        seg_w = (bar_w - (cursor_x - bar_x)) if idx == len(languages) - 1 else (bar_w * item["pct"] / 100.0)
+        if seg_w <= 0:
+            continue
+        segments.append(
+            f'    <rect x="{cursor_x:.2f}" y="{bar_y}" width="{seg_w:.2f}" height="{bar_h}" fill="{escape(item["color"], quote=True)}" />'
+        )
+        cursor_x += seg_w
+
+    legend: list[str] = []
+    col_x = [20, 220]
+    row_y = [90, 118, 146]
+    for idx, item in enumerate(languages[:6]):
+        x = col_x[idx % 2]
+        y = row_y[idx // 2]
+        legend.append(
+            f'  <circle cx="{x + 5}" cy="{y - 4}" r="4" fill="{escape(item["color"], quote=True)}" />\n'
+            f'  <text x="{x + 16}" y="{y}" fill="{p["text"]}" font-family=\'{SANS_FONT}\' font-size="12.5" font-weight="500">{escape(item["name"])}</text>\n'
+            f'  <text x="{x + 180}" y="{y}" fill="{p["muted"]}" font-family=\'{MONO_FONT}\' font-size="11.5" text-anchor="end">{item["pct"]:.1f}%</text>'
+        )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" width="420" height="176" role="img" aria-label="常用语言">
+  <defs>
+    <clipPath id="{clip_id}">
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5" />
+    </clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="419" height="175" rx="18" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-width="1" />
+  <text x="20" y="34" fill="{p["text"]}" font-family='{SANS_FONT}' font-size="15" font-weight="600">常用语言</text>
+  <text x="400" y="34" fill="{p["muted"]}" font-family='{SANS_FONT}' font-size="11" text-anchor="end">公开原创库</text>
+  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5" fill="{p["track"]}" />
+  <g clip-path="url(#{clip_id})">
+{chr(10).join(segments)}
+  </g>
+{chr(10).join(legend)}
+</svg>
+'''
+
+
+def render_languages_mobile_svg(languages: list[dict[str, Any]], theme_mode: str) -> str:
+    p = APPLE_PALETTE[theme_mode]
+    bar_x, bar_y, bar_w, bar_h = 16, 46, 184, 8
+    clip_id = f"lang-m-clip-{theme_mode}"
+
+    segments: list[str] = []
+    cursor_x = float(bar_x)
+    for idx, item in enumerate(languages):
+        seg_w = (bar_w - (cursor_x - bar_x)) if idx == len(languages) - 1 else (bar_w * item["pct"] / 100.0)
+        if seg_w <= 0:
+            continue
+        segments.append(
+            f'    <rect x="{cursor_x:.2f}" y="{bar_y}" width="{seg_w:.2f}" height="{bar_h}" fill="{escape(item["color"], quote=True)}" />'
+        )
+        cursor_x += seg_w
+
+    legend: list[str] = []
+    for idx, item in enumerate(languages[:4]):
+        y = 78 + idx * 24
+        legend.append(
+            f'  <circle cx="21" cy="{y - 4}" r="4" fill="{escape(item["color"], quote=True)}" />\n'
+            f'  <text x="32" y="{y}" fill="{p["text"]}" font-family=\'{SANS_FONT}\' font-size="12" font-weight="500">{escape(item["name"])}</text>\n'
+            f'  <text x="200" y="{y}" fill="{p["muted"]}" font-family=\'{MONO_FONT}\' font-size="11" text-anchor="end">{item["pct"]:.1f}%</text>'
+        )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 176" width="216" height="176" role="img" aria-label="常用语言">
+  <defs>
+    <clipPath id="{clip_id}">
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4" />
+    </clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="215" height="175" rx="16" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-width="1" />
+  <text x="16" y="31" fill="{p["text"]}" font-family='{SANS_FONT}' font-size="14" font-weight="600">常用语言</text>
+  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4" fill="{p["track"]}" />
+  <g clip-path="url(#{clip_id})">
+{chr(10).join(segments)}
+  </g>
+{chr(10).join(legend)}
+</svg>
+'''
+
+
+def render_stats_section(
+    username: str,
+    stats_config: dict[str, Any],
+    stats_dir: Path,
+    token: str | None = None,
+) -> str:
+    exclude_repos = set(stats_config.get("exclude_repos", []))
+    user_stats = fetch_user_stats(username, exclude_repos, token=token)
+    langs_light = compute_top_languages(user_stats["lang_weights"], "light", top_n=6)
+    langs_dark = compute_top_languages(user_stats["lang_weights"], "dark", top_n=6)
+
+    ov_dl = stats_dir / "overview-light.svg"
+    ov_dd = stats_dir / "overview-dark.svg"
+    ov_ml = stats_dir / "overview-mobile-light.svg"
+    ov_md = stats_dir / "overview-mobile-dark.svg"
+
+    lg_dl = stats_dir / "languages-light.svg"
+    lg_dd = stats_dir / "languages-dark.svg"
+    lg_ml = stats_dir / "languages-mobile-light.svg"
+    lg_md = stats_dir / "languages-mobile-dark.svg"
+
+    ov_pic = render_responsive_picture(
+        desktop_light=(ov_dl, write_if_changed(ov_dl, render_overview_desktop_svg(user_stats, "light"))),
+        desktop_dark=(ov_dd, write_if_changed(ov_dd, render_overview_desktop_svg(user_stats, "dark"))),
+        mobile_light=(ov_ml, write_if_changed(ov_ml, render_overview_mobile_svg(user_stats, "light"))),
+        mobile_dark=(ov_md, write_if_changed(ov_md, render_overview_mobile_svg(user_stats, "dark"))),
+        alt="代码与协作概览",
+        width="49%",
+    )
+    lg_pic = render_responsive_picture(
+        desktop_light=(lg_dl, write_if_changed(lg_dl, render_languages_desktop_svg(langs_light, "light"))),
+        desktop_dark=(lg_dd, write_if_changed(lg_dd, render_languages_desktop_svg(langs_dark, "dark"))),
+        mobile_light=(lg_ml, write_if_changed(lg_ml, render_languages_mobile_svg(langs_light, "light"))),
+        mobile_dark=(lg_md, write_if_changed(lg_md, render_languages_mobile_svg(langs_dark, "dark"))),
+        alt="常用语言分布",
+        width="49%",
+    )
+    return f"<p align=\"center\">\n  {ov_pic}&nbsp;{lg_pic}\n</p>"
+
+
+def render_template(template_text: str, values: dict[str, str]) -> str:
+    template_keys = set(PLACEHOLDER_PATTERN.findall(template_text))
+    unused = set(values.keys()) - template_keys
+    if unused:
+        print(f"Warning: values provided but not used in template: {', '.join(sorted(unused))}", file=sys.stderr)
+
+    def replace(match: re.Match[str]) -> str:
+        key = match.group(1)
+        if key not in values:
+            raise KeyError(f"Missing template value for {key}")
+        return values[key]
+
+    return PLACEHOLDER_PATTERN.sub(replace, template_text)
+
+
+def collect_needed_repos(projects_cfg: dict[str, Any]) -> tuple[set[str], set[str]]:
+    card_repos = {entry["repo"] for entry in projects_cfg.get("featured", [])}
+    all_repos = set(card_repos) | {entry["repo"] for entry in projects_cfg.get("more", [])}
+    return card_repos, all_repos
 
 
 def validate_strict(
@@ -1276,11 +1076,7 @@ def validate_strict(
 ) -> None:
     errors: list[str] = []
     projects_cfg = config.get("projects", {})
-    entries: list[dict[str, Any]] = []
-    for cat in projects_cfg.get("categories", []):
-        entries.extend(cat.get("items", []))
-    entries.extend(projects_cfg.get("original", []))
-    entries.extend(projects_cfg.get("more", []))
+    entries = list(projects_cfg.get("featured", [])) + list(projects_cfg.get("more", []))
 
     for entry in entries:
         name = entry["repo"]
@@ -1294,12 +1090,7 @@ def validate_strict(
             errors.append(f"Showcase repo '{name}' is archived (set allow_archived: true if intentional).")
 
     for p in check_paths:
-        if p.is_file():
-            files = [p]
-        elif p.is_dir():
-            files = sorted(p.rglob("*.svg"))
-        else:
-            continue
+        files = [p] if p.is_file() else (sorted(p.rglob("*.svg")) if p.is_dir() else [])
         for f in files:
             text = f.read_text(encoding="utf-8")
             if "\u00b7" in text:
@@ -1307,22 +1098,6 @@ def validate_strict(
 
     if errors:
         raise RuntimeError("Strict validation failed:\n  - " + "\n  - ".join(errors))
-
-
-def collect_needed_repos(projects_cfg: dict[str, Any]) -> tuple[set[str], set[str]]:
-    card_repos: set[str] = set()
-    for cat in projects_cfg.get("categories", []):
-        for entry in cat.get("items", []):
-            card_repos.add(entry["repo"])
-    for entry in projects_cfg.get("original", []):
-        card_repos.add(entry["repo"])
-    for entry in projects_cfg.get("forks", []):
-        card_repos.add(entry["repo"])
-
-    all_repos = set(card_repos)
-    for entry in projects_cfg.get("more", []):
-        all_repos.add(entry["repo"])
-    return card_repos, all_repos
 
 
 def main() -> int:
@@ -1336,8 +1111,7 @@ def main() -> int:
     stats_dir = Path(args.stats_dir)
 
     config = load_yaml(config_path)
-    with template_path.open("r", encoding="utf-8") as fh:
-        template_text = fh.read()
+    template_text = template_path.read_text(encoding="utf-8")
 
     profile = config["profile"]
     username = profile["username"]
@@ -1351,8 +1125,7 @@ def main() -> int:
             repo_map[repo_name] = repo
 
     prune_stale_cards(cards_dir, card_repos)
-
-    original_cards_html, more_projects_md = render_projects_blocks(
+    featured_html, more_projects_md = render_projects_blocks(
         config["projects"], repo_map, cards_dir, username
     )
     blog_posts = fetch_blog_posts(
@@ -1363,23 +1136,18 @@ def main() -> int:
 
     values = {
         "BANNER_SECTION": render_banner_section(config.get("banner", {}), banner_dir),
-        "HEADER_INTRO_ZH": profile["header_intro_zh"],
-        "HEADER_INTRO_EN": profile["header_intro_en"],
         "QUICK_LINKS": format_quick_links(profile),
-        "ORIGINAL_CARDS": original_cards_html,
+        "FEATURED_CARDS": featured_html,
         "MORE_PROJECTS": more_projects_md,
         "UPSTREAM_SECTION": render_upstream_section(username, config.get("upstream", {}), token=token),
         "BLOG_POSTS": format_blog_section(blog_posts, profile.get("blog_url")),
-        "TOOLBOX_BADGES": format_toolbox_badges(config["toolbox"]),
-        "SPONSOR_CARDS": render_sponsor_section(config["sponsor"]["methods"], sponsors_dir),
         "STATS_SECTION": render_stats_section(username, config["stats"], stats_dir, token=token),
+        "SPONSOR_CARDS": render_sponsor_section(config["sponsor"]["methods"], sponsors_dir),
         "FOOTER_ZH": profile["footer_zh"],
-        "FOOTER_EN": profile["footer_en"],
     }
 
     output = AUTO_GENERATED_NOTICE + render_template(template_text, values)
-    with output_path.open("w", encoding="utf-8", newline="\n") as fh:
-        fh.write(output.rstrip() + "\n")
+    output_path.write_text(output.rstrip() + "\n", encoding="utf-8", newline="\n")
 
     if args.strict:
         validate_strict(

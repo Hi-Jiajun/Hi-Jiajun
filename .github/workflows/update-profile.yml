@@ -60,11 +60,11 @@ jobs:
             exit 0
           fi
           if [ "$EVENT_NAME" = "schedule" ]; then
-            NON_OVERVIEW=$(git diff --cached --name-only | grep -vE '^(README\.md|assets/generated/stats/overview-(dark|light)\.svg)$' || true)
+            NON_OVERVIEW=$(git diff --cached --name-only | grep -vE '^(README\.md|assets/generated/stats/overview-(mobile-)?(dark|light)\.svg)$' || true)
             README_NON_OV=$(git diff --cached -U0 README.md | grep -E '^[+-][^+-]' | grep -v 'assets/generated/stats/overview-' || true)
             if [ -z "$NON_OVERVIEW" ] && [ -z "$README_NON_OV" ]; then
-              OLD_ALL=$(git show HEAD:assets/generated/stats/overview-dark.svg | sed -n 's/.*font-size="16" font-weight="700">\([^<]*\)<\/text>.*/\1/p')
-              NEW_ALL=$(sed -n 's/.*font-size="16" font-weight="700">\([^<]*\)<\/text>.*/\1/p' assets/generated/stats/overview-dark.svg)
+              OLD_ALL=$(git show HEAD:assets/generated/stats/overview-dark.svg | sed -n 's/.*font-size="15.5" font-weight="600">\([^<]*\)<\/text>.*/\1/p')
+              NEW_ALL=$(sed -n 's/.*font-size="15.5" font-weight="600">\([^<]*\)<\/text>.*/\1/p' assets/generated/stats/overview-dark.svg)
               OLD_REST=$(printf '%s\n' "$OLD_ALL" | tail -n +2)
               NEW_REST=$(printf '%s\n' "$NEW_ALL" | tail -n +2)
               OLD_COMMITS=$(printf '%s\n' "$OLD_ALL" | head -n1 | tr -d ',')

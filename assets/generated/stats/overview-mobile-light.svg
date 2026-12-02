@@ -3,10 +3,10 @@
   <text x="16" y="31" fill="#1D1D1F" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="14" font-weight="600">代码与协作</text>
   <rect x="14" y="48" width="90" height="50" rx="11" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1" />
   <text x="24" y="67" fill="#86868B" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10.5">近一年提交</text>
-  <text x="24" y="88" fill="#1D1D1F" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15" font-weight="600">1,127</text>
+  <text x="24" y="88" fill="#1D1D1F" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15" font-weight="600">1,129</text>
   <rect x="112" y="48" width="90" height="50" rx="11" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1" />
   <text x="122" y="67" fill="#86868B" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10.5">Pull Requests</text>
-  <text x="122" y="88" fill="#1D1D1F" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15" font-weight="600">58</text>
+  <text x="122" y="88" fill="#1D1D1F" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15" font-weight="600">56</text>
   <rect x="14" y="108" width="90" height="50" rx="11" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1" />
   <text x="24" y="127" fill="#86868B" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10.5">公开原创库</text>
   <text x="24" y="148" fill="#1D1D1F" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15" font-weight="600">20</text>

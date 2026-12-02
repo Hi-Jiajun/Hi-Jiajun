@@ -53,17 +53,16 @@
 
 ## 近期文章
 
-- `2026-12-01` [十一月下旬记录：网关规则编译、MT6639 多机型适配与 Antigravity 插件](https://hi-jiajun.github.io/posts/late-november-gateway-and-agent-notes/)：整理近期几个仓库的实际改动：msrouter-rules 完善规则树剪枝与双格式构建，landscape 推进 eBPF NAT 与流分流补丁，mt663…
-- `2026-11-18` [重做个人博客：回到纯 Markdown 写作](https://hi-jiajun.github.io/posts/workbench-and-new-blog/)：去掉繁琐的主题子模块与后台 CMS，用 Astro 重建一个干净好读的静态博客，让记录技术细节变得更顺手。
-- `2026-11-17` [小米 15S Pro 设备树分层与 6.18 外部模块 ABI 约束](https://hi-jiajun.github.io/posts/xring-o1-dijun-kernel-abi-notes/)：记录 xiaomi-dijun-devicetree 的目录分层设计：隔离开源参考与真机还原设备树，并通过 VERMAGIC 与 CRC 门禁保证 6.1…
-- `2026-11-10` [近期几个底层项目的实测进度整理](https://hi-jiajun.github.io/posts/systems-workbench-overview/)：梳理 vpp-pppoeclient、AirportMtk-macOS、ConnectX3-macOS、metal-api-emulator 与 tavi…
+- `2026-11-18` [把公开工作台搬进博客：为什么重做这个站点](https://hi-jiajun.github.io/posts/workbench-and-new-blog/)：放弃旧的 Hugo + PaperMod + CMS 模板，用 Astro 与纯 Markdown 重建一个写起来毫无摩擦的个人技术博客，并与 GitHu…
+- `2026-11-17` [小米 15S Pro (XRING O1) 内核设备树与外部模块 KMI/CRC 契约梳理](https://hi-jiajun.github.io/posts/xring-o1-dijun-kernel-abi-notes/)：记录 dijun-kernel-devicetree 仓库的设计脉络：四套严格分层的 DTS 基线、增量 .dtso 补丁，以及锁定 6.18.32-4k…
+- `2026-11-10` [近期系统与数据面实验盘点：从 VPP 用户态 PPPoE 到驱动移植](https://hi-jiajun.github.io/posts/systems-workbench-overview/)：梳理近期几个主线仓库的真实推进状态与边界：vpp-pppoeclient、AirportMtk-macOS、ConnectX3-macOS、metal-a…
 
 [查看全部文章](https://hi-jiajun.github.io/posts/)
 
 ## 代码与活跃度
 
 <p align="center">
-  <picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/generated/stats/overview-mobile-dark.svg?v=855e9762c6f9" /><source media="(max-width: 640px)" srcset="./assets/generated/stats/overview-mobile-light.svg?v=9178cc6e1c28" /><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats/overview-dark.svg?v=bcfd7cfb6ef6" /><img width="49%" src="./assets/generated/stats/overview-light.svg?v=df718713941b" alt="代码与协作概览" /></picture>&nbsp;<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/generated/stats/languages-mobile-dark.svg?v=bdc82ad0b23a" /><source media="(max-width: 640px)" srcset="./assets/generated/stats/languages-mobile-light.svg?v=f746f56450ce" /><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats/languages-dark.svg?v=2d01f72bf36c" /><img width="49%" src="./assets/generated/stats/languages-light.svg?v=3f41ee6135ec" alt="常用语言分布" /></picture>
+  <picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/generated/stats/overview-mobile-dark.svg?v=0dbd49bc23e7" /><source media="(max-width: 640px)" srcset="./assets/generated/stats/overview-mobile-light.svg?v=4c58287e199d" /><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats/overview-dark.svg?v=a2a01f8c5b3f" /><img width="49%" src="./assets/generated/stats/overview-light.svg?v=53bd564230d7" alt="代码与协作概览" /></picture>&nbsp;<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/generated/stats/languages-mobile-dark.svg?v=bdc82ad0b23a" /><source media="(max-width: 640px)" srcset="./assets/generated/stats/languages-mobile-light.svg?v=f746f56450ce" /><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats/languages-dark.svg?v=2d01f72bf36c" /><img width="49%" src="./assets/generated/stats/languages-light.svg?v=3f41ee6135ec" alt="常用语言分布" /></picture>
 </p>
 
 <details>

@@ -1,16 +1,17 @@
 profile:
   username: Hi-Jiajun
   display_name: "KiLiminal"
+  avatar_url: "https://avatars.githubusercontent.com/u/107156889?v=4&s=160"
   blog_url: "https://hi-jiajun.github.io"
   projects_url: "https://hi-jiajun.github.io/projects/"
   rss_url: "https://hi-jiajun.github.io/rss.xml"
-  max_blog_posts: 5
+  max_blog_posts: 4
   bilibili_url: "https://space.bilibili.com/474179427"
   email: "3138947285@qq.com"
   footer_zh: "先做对自己有用的东西，也希望恰好能帮到你。"
 
 banner:
-  kicker: "四川眉山  /  系统与底层工程"
+  kicker: "四川眉山  |  系统与底层工程"
   title: "KiLiminal"
   subtitle: "@Hi-Jiajun"
   bio_lines:
@@ -21,18 +22,23 @@ banner:
     - "如实记录真机验证结果与未解边界。"
   domain: "hi-jiajun.github.io"
   tiles:
-    - title: "网络与网关"
+    - icon: "network"
+      title: "网络与网关"
       detail: "VPP PPPoE / eBPF"
-    - title: "内核与驱动"
+    - icon: "cpu"
+      title: "内核与驱动"
       detail: "macOS IOKit / 10GbE"
-    - title: "终端与无线"
-      detail: "XRING O1 / Wi-Fi 7"
-    - title: "工具与图形"
+    - icon: "wifi"
+      title: "终端与无线"
+      detail: "玄戒 O1 / Wi-Fi 7"
+    - icon: "layers"
+      title: "工具与图形"
       detail: "Antigravity / Vulkan"
 
 projects:
   featured:
     - repo: "vpp-pppoeclient"
+      icon: "network"
       category: "网络转发"
       language: "C"
       summary_lines:
@@ -42,6 +48,7 @@ projects:
         - "FD.io VPP 用户态"
         - "PPPoE 拨号插件"
     - repo: "msrouter-rules"
+      icon: "sliders"
       category: "网关分流"
       language: "JavaScript"
       summary_lines:
@@ -51,7 +58,8 @@ projects:
         - "声明式网关分流规则"
         - "编译与校验流水线"
     - repo: "agy-control-tower"
-      category: "开发工具"
+      icon: "layers"
+      category: "协同工具"
       language: "JavaScript"
       summary_lines:
         - "Antigravity 多智能体协同调度插件，提供任务分发、"
@@ -60,6 +68,7 @@ projects:
         - "Antigravity 多智能体"
         - "调度与侧栏插件"
     - repo: "agy-computer-use"
+      icon: "window"
       category: "桌面沙箱"
       language: "JavaScript"
       summary_lines:
@@ -69,7 +78,8 @@ projects:
         - "无头 Sway 零抢焦点"
         - "Linux 桌面自动化"
     - repo: "AirportMtk-macOS"
-      category: "内核驱动"
+      icon: "wifi"
+      category: "无线驱动"
       language: "C++"
       summary_lines:
         - "联发科 MT7921 / MT7922 原生 macOS Wi-Fi 驱动，"
@@ -78,7 +88,8 @@ projects:
         - "MT792x 网卡原生"
         - "macOS Wi-Fi 驱动"
     - repo: "ConnectX3-macOS"
-      category: "内核驱动"
+      icon: "bolt"
+      category: "万兆驱动"
       language: "C++"
       summary_lines:
         - "将 FreeBSD mlx4 硬件层移植至 IOKit 的万兆网卡"
@@ -87,6 +98,7 @@ projects:
         - "ConnectX-3 万兆卡"
         - "macOS IOKit 驱动"
     - repo: "xiaomi-dijun-devicetree"
+      icon: "cpu"
       category: "移动内核"
       language: "C / DTS"
       summary_lines:
@@ -96,6 +108,7 @@ projects:
         - "小米 15S Pro 设备树"
         - "与 6.18 模块构建链"
     - repo: "mt6639-wifi7-dijun"
+      icon: "antenna"
       category: "无线实验"
       language: "Python / C"
       summary_lines:
@@ -126,41 +139,55 @@ projects:
 
 upstream:
   items:
-    - repos:
+    - title: "ThisSeanZhang/landscape"
+      mobile_title: "landscape"
+      repos:
         - "ThisSeanZhang/landscape"
-      note_zh: "eBPF NAT4/NAT6 状态机、L4 端口分流规则、路由下一跳查找与 IPv6 RA/DHCP 修复"
-    - repos:
+      note_zh: "eBPF NAT4/NAT6 状态机、L4 端口分流与 IPv6 修复"
+      mobile_note: "eBPF NAT 与 L4 流分流修复"
+    - title: "reims-vgpu / qemu-reims"
+      mobile_title: "reims-vgpu"
+      repos:
         - "steelbrain/reims-vgpu"
         - "steelbrain/qemu-reims-vgpu"
-      note_zh: "虚拟 Apple GPU 栈 Windows / WHPX 宿主移植、IPI 中断投递与 AMD 多核稳定性修复"
-    - repos:
+      note_zh: "虚拟 Apple GPU 栈 Windows / WHPX 宿主移植与多核修复"
+      mobile_note: "WHPX 虚拟 Apple GPU 移植"
+    - title: "WhiteBr1ck/agy-powertools"
+      mobile_title: "agy-powertools"
+      repos:
         - "WhiteBr1ck/agy-powertools"
-      note_zh: "多账号配额刷新校准、凭据守卫与添加账号冷重启流程加固"
-    - repos:
+      note_zh: "多账号配额刷新校准、凭据守卫与冷重启流程加固"
+      mobile_note: "多账号配额与冷重启加固"
+    - title: "Moulberry/Flashback"
+      mobile_title: "Flashback"
+      repos:
         - "Moulberry/Flashback"
-      note_zh: "Minecraft 回放模组 HDR 视频导出桥接通道与无损音频编码支持"
-    - repos:
+      note_zh: "Minecraft 回放模组 HDR 导出通道与无损音频支持"
+      mobile_note: "HDR 视频导出与无损音频"
+    - title: "Varin / magpie-plugins"
+      mobile_title: "Varin & magpie"
+      repos:
         - "Astrmira/Varin"
         - "magpie-community/plugins"
-      note_zh: "DeepSeek Harness ACP 接入预设、Magpie 网关适配与社区插件注册"
-    - repos:
+      note_zh: "DeepSeek Harness ACP 预设、网关适配与插件注册"
+      mobile_note: "ACP 协议接入与插件注册"
+    - title: "typeless / WallpaperMachine"
+      mobile_title: "typeless-toolkit"
+      repos:
         - "MMFoundation/WallpaperMachine"
         - "Jia131313/typeless-toolkit"
-      note_zh: "macOS 壁纸定时切换增强与 Linux Wayland 无抢焦点语音输入适配"
+      note_zh: "Linux Wayland 零抢焦点语音输入与 macOS 定时切换"
+      mobile_note: "Wayland 无抢焦语音输入"
 
 sponsor:
   methods:
     - slug: "wechat"
       name_zh: "微信赞赏"
       name_en: "WeChat"
-      brand_color: "1D1D1F"
-      brand_color_dark: "F5F5F7"
       qr_url: "https://Hi-Jiajun.github.io/picx-images-hosting/wechat_qrcode.icohq9bcf.webp"
     - slug: "alipay"
       name_zh: "支付宝赞赏"
       name_en: "Alipay"
-      brand_color: "1D1D1F"
-      brand_color_dark: "F5F5F7"
       qr_url: "https://Hi-Jiajun.github.io/picx-images-hosting/alipay_qrcode.7p45v27tjq.webp"
 
 stats:

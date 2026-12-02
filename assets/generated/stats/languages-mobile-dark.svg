@@ -1,30 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 176" width="216" height="176" role="img" aria-label="常用语言">
-  <defs>
-    <clipPath id="lang-m-clip-dark">
-      <rect x="16" y="46" width="184" height="8" rx="4" />
-    </clipPath>
-  </defs>
-  <rect x="0.5" y="0.5" width="215" height="175" rx="16" fill="#161618" stroke="#2C2C2E" stroke-width="1" />
-  <text x="16" y="31" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="14" font-weight="600">常用语言</text>
-  <rect x="16" y="46" width="184" height="8" rx="4" fill="#2C2C2E" />
-  <g clip-path="url(#lang-m-clip-dark)">
-    <rect x="16.00" y="46" width="60.72" height="8" fill="#409CFF" />
-    <rect x="76.72" y="46" width="32.02" height="8" fill="#30D158" />
-    <rect x="108.74" y="46" width="28.34" height="8" fill="#FFD60A" />
-    <rect x="137.07" y="46" width="25.58" height="8" fill="#7D7AFF" />
-    <rect x="162.65" y="46" width="22.26" height="8" fill="#FF9F0A" />
-    <rect x="184.91" y="46" width="15.09" height="8" fill="#98989D" />
-  </g>
-  <circle cx="21" cy="74" r="4" fill="#409CFF" />
-  <text x="32" y="78" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12" font-weight="500">C++</text>
-  <text x="200" y="78" fill="#8E8E93" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="11" text-anchor="end">33.0%</text>
-  <circle cx="21" cy="98" r="4" fill="#30D158" />
-  <text x="32" y="102" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12" font-weight="500">Python</text>
-  <text x="200" y="102" fill="#8E8E93" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="11" text-anchor="end">17.4%</text>
-  <circle cx="21" cy="122" r="4" fill="#FFD60A" />
-  <text x="32" y="126" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12" font-weight="500">JavaScript</text>
-  <text x="200" y="126" fill="#8E8E93" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="11" text-anchor="end">15.4%</text>
-  <circle cx="21" cy="146" r="4" fill="#7D7AFF" />
-  <text x="32" y="150" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12" font-weight="500">C</text>
-  <text x="200" y="150" fill="#8E8E93" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="11" text-anchor="end">13.9%</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 182" width="216" height="182" role="img" aria-label="常用语言">
+  <rect x="0.5" y="0.5" width="215" height="181" rx="16" fill="#161618" stroke="#2A2A2E" stroke-width="1" />
+  <g transform="translate(14.0 19.0) scale(0.5833)" fill="none" stroke="#4DA3FF" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4"/></g>
+  <text x="32" y="31" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="13.8" font-weight="600">常用语言</text>
+  <path d="M 50.70 78.01 A 31.00 31.00 0 0 1 77.59 123.14 L 68.24 118.35 A 20.50 20.50 0 0 0 50.47 88.51 Z" fill="#2997FF" />
+  <path d="M 76.92 124.38 A 31.00 31.00 0 0 1 49.92 140.00 L 49.95 129.50 A 20.50 20.50 0 0 0 67.80 119.17 Z" fill="#5AC8FA" />
+  <path d="M 48.52 139.96 A 31.00 31.00 0 0 1 24.43 126.52 L 33.09 120.59 A 20.50 20.50 0 0 0 49.02 129.48 Z" fill="#7DA8CC" />
+  <path d="M 23.66 125.34 A 31.00 31.00 0 0 1 20.14 100.65 L 30.26 103.48 A 20.50 20.50 0 0 0 32.58 119.81 Z" fill="#687685" />
+  <path d="M 20.55 99.31 A 31.00 31.00 0 0 1 34.12 82.38 L 39.50 91.39 A 20.50 20.50 0 0 0 30.53 102.59 Z" fill="#4B5561" />
+  <path d="M 35.34 81.68 A 31.00 31.00 0 0 1 49.30 78.01 L 49.53 88.51 A 20.50 20.50 0 0 0 40.31 90.94 Z" fill="#353C45" />
+  <rect x="94" y="69.5" width="7" height="7" rx="2" fill="#2997FF" />
+  <text x="106" y="77" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="500">C++</text>
+  <text x="202" y="77" fill="#8E8E93" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="10.5" text-anchor="end">33%</text>
+  <rect x="94" y="93.5" width="7" height="7" rx="2" fill="#5AC8FA" />
+  <text x="106" y="101" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="500">Python</text>
+  <text x="202" y="101" fill="#8E8E93" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="10.5" text-anchor="end">18%</text>
+  <rect x="94" y="117.5" width="7" height="7" rx="2" fill="#7DA8CC" />
+  <text x="106" y="125" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="500">JavaScript</text>
+  <text x="202" y="125" fill="#8E8E93" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="10.5" text-anchor="end">15%</text>
+  <rect x="94" y="141.5" width="7" height="7" rx="2" fill="#687685" />
+  <text x="106" y="149" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="500">C</text>
+  <text x="202" y="149" fill="#8E8E93" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="10.5" text-anchor="end">14%</text>
 </svg>

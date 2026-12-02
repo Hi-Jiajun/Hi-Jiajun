@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 34" width="116" height="34" role="img" aria-label="RSS 订阅">
+  <rect x="0.5" y="0.5" width="115" height="33" rx="16.5" fill="#161618" stroke="#2A2A2E" stroke-width="1" />
+  <g transform="translate(13.0 9.5) scale(0.6250)" fill="none" stroke="#4DA3FF" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="#4DA3FF" stroke="none"/></g>
+  <text x="34" y="21.5" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="500">RSS 订阅</text>
+  <g transform="translate(93.0 11.0) scale(0.5000)" fill="none" stroke="#8E8E93" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 16 8M9.5 8H16v6.5"/></g>
+</svg>

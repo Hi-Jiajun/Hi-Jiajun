@@ -2,27 +2,25 @@
 
 {{ BANNER_SECTION }}
 
-<p>
-  {{ QUICK_LINKS }}
-</p>
+{{ QUICK_LINKS }}
 
 </div>
 
-## 代表项目
+### 代表项目
 
 {{ FEATURED_CARDS }}
 
 {{ MORE_PROJECTS }}
 
-## 参与的开源项目
+### 参与的开源项目
 
 {{ UPSTREAM_SECTION }}
 
-## 近期文章
+### 近期文章
 
 {{ BLOG_POSTS }}
 
-## 代码与活跃度
+### 概览与语言
 
 {{ STATS_SECTION }}
 
@@ -34,8 +32,6 @@
 {{ SPONSOR_CARDS }}
 
 </details>
-
----
 
 <p align="center">
   <sub>{{ FOOTER_ZH }}</sub>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 118" width="216" height="118" role="img" aria-label="小米 15S Pro 设备树分层与 6.18 外部模块 ABI 约束">
+  <rect x="0.5" y="0.5" width="215" height="117" rx="15" fill="#161618" stroke="#2A2A2E" stroke-width="1" />
+  <rect x="14" y="14" width="24" height="24" rx="7" fill="#232328" stroke="#323238" stroke-width="1" />
+  <g transform="translate(19.5 19.5) scale(0.5400)" fill="none" stroke="#4DA3FF" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="2.6"/><path d="M8.5 8.2h7M8.5 12h7M8.5 15.8h4.5"/></g>
+  <text x="46" y="30" fill="#8E8E93" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="10.8">2026-11-17</text>
+  <g transform="translate(189.0 18.0) scale(0.5208)" fill="none" stroke="#8E8E93" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 16 8M9.5 8H16v6.5"/></g>
+  <text x="14" y="66" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12.6" font-weight="600">小米 15S Pro 设备树分层与 6.18</text>
+  <text x="14" y="86" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12.6" font-weight="600">外部模块 ABI 约束</text>
+</svg>

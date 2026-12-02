@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 113 34" width="113" height="34" role="img" aria-label="个人博客">
+  <rect x="0.5" y="0.5" width="112" height="33" rx="16.5" fill="#F5F5F7" stroke="#E5E5EA" stroke-width="1" />
+  <g transform="translate(13.0 9.5) scale(0.6250)" fill="none" stroke="#0066CC" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h12.5v16.5H7a2.5 2.5 0 0 0-2.5 2V5.5Z"/><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/></g>
+  <text x="34" y="21.5" fill="#1D1D1F" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="500">个人博客</text>
+  <g transform="translate(90.0 11.0) scale(0.5000)" fill="none" stroke="#86868B" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 16 8M9.5 8H16v6.5"/></g>
+</svg>

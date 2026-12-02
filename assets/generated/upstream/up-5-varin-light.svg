@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 106" width="420" height="106" role="img" aria-label="Varin / magpie-plugins">
+  <rect x="0.5" y="0.5" width="419" height="105" rx="17" fill="#F5F5F7" stroke="#E5E5EA" stroke-width="1" />
+  <rect x="18" y="17" width="34" height="34" rx="9.5" fill="#E8F1FB" stroke="#CBE0F8" stroke-width="1" />
+  <g transform="translate(26.2 25.2) scale(0.7367)" fill="none" stroke="#0066CC" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M6 8.2v7.6M18 15.8V9a3 3 0 0 0-3-3h-3"/><path d="m14 3.5-2.5 2.5L14 8.5"/></g>
+  <text x="62" y="39" fill="#1D1D1F" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="14.8" font-weight="600" letter-spacing="-0.15">Varin / magpie-plugins</text>
+  <rect x="280" y="23" width="96" height="22" rx="11" fill="#E8F1FB" />
+  <text x="328.0" y="38" fill="#0066CC" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="600" text-anchor="middle">2 合入 / 1 在审</text>
+  <g transform="translate(386.0 27.0) scale(0.5833)" fill="none" stroke="#86868B" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 16 8M9.5 8H16v6.5"/></g>
+  <text x="18" y="82" fill="#48484A" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5">DeepSeek Harness ACP 预设、网关适配与插件注册</text>
+</svg>

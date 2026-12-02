@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 116" width="420" height="116" role="img" aria-label="重做个人博客：回到纯 Markdown 写作">
+  <rect x="0.5" y="0.5" width="419" height="115" rx="17" fill="#F5F5F7" stroke="#E5E5EA" stroke-width="1" />
+  <rect x="18" y="16" width="30" height="30" rx="8.5" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1" />
+  <g transform="translate(25.1 23.1) scale(0.6625)" fill="none" stroke="#0066CC" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="2.6"/><path d="M8.5 8.2h7M8.5 12h7M8.5 15.8h4.5"/></g>
+  <text x="58" y="35.5" fill="#86868B" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="11.5">2026-11-18</text>
+  <g transform="translate(386.0 22.0) scale(0.5833)" fill="none" stroke="#86868B" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 16 8M9.5 8H16v6.5"/></g>
+  <text x="18" y="69" fill="#1D1D1F" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="14.2" font-weight="600">重做个人博客：回到纯 Markdown 写作</text>
+  <text x="18" y="93" fill="#48484A" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="12.2">去掉繁琐的主题子模块与后台 CMS，用 Astro 重建一个干净好读…</text>
+</svg>

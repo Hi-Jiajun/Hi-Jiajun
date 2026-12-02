@@ -1,23 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" width="420" height="176" role="img" aria-label="代码与协作概览">
-  <rect x="0.5" y="0.5" width="419" height="175" rx="18" fill="#161618" stroke="#2C2C2E" stroke-width="1" />
-  <text x="20" y="34" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="15" font-weight="600">代码与协作</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 182" width="420" height="182" role="img" aria-label="代码与协作概览">
+  <rect x="0.5" y="0.5" width="419" height="181" rx="18" fill="#161618" stroke="#2A2A2E" stroke-width="1" />
+  <g transform="translate(18.0 21.0) scale(0.6250)" fill="none" stroke="#4DA3FF" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M3 12h5.8M15.2 12H21"/></g>
+  <text x="38" y="34" fill="#F5F5F7" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="14.8" font-weight="600">代码与协作</text>
   <text x="400" y="34" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11" text-anchor="end">自动同步</text>
-  <rect x="20" y="52" width="116" height="48" rx="12" fill="#202024" stroke="#303036" stroke-width="1" />
-  <text x="32" y="71" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11">近一年提交</text>
-  <text x="32" y="91" fill="#F5F5F7" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15.5" font-weight="600">1,129</text>
-  <rect x="152" y="52" width="116" height="48" rx="12" fill="#202024" stroke="#303036" stroke-width="1" />
-  <text x="164" y="71" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11">Pull Requests</text>
-  <text x="164" y="91" fill="#F5F5F7" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15.5" font-weight="600">56</text>
-  <rect x="284" y="52" width="116" height="48" rx="12" fill="#202024" stroke="#303036" stroke-width="1" />
-  <text x="296" y="71" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11">公开原创库</text>
-  <text x="296" y="91" fill="#F5F5F7" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15.5" font-weight="600">20</text>
-  <rect x="20" y="110" width="116" height="48" rx="12" fill="#202024" stroke="#303036" stroke-width="1" />
-  <text x="32" y="129" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11">参与仓库</text>
-  <text x="32" y="149" fill="#F5F5F7" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15.5" font-weight="600">41</text>
-  <rect x="152" y="110" width="116" height="48" rx="12" fill="#202024" stroke="#303036" stroke-width="1" />
-  <text x="164" y="129" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11">Issues</text>
-  <text x="164" y="149" fill="#F5F5F7" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15.5" font-weight="600">23</text>
-  <rect x="284" y="110" width="116" height="48" rx="12" fill="#202024" stroke="#303036" stroke-width="1" />
-  <text x="296" y="129" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="11">Star 总数</text>
-  <text x="296" y="149" fill="#F5F5F7" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15.5" font-weight="600">15</text>
+  <rect x="18" y="54" width="120" height="50" rx="12" fill="#1F1F23" stroke="#2E2E34" stroke-width="1" />
+  <g transform="translate(28.0 63.0) scale(0.5000)" fill="none" stroke="#4DA3FF" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M3 12h5.8M15.2 12H21"/></g>
+  <text x="44" y="73" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10.8">近一年提交</text>
+  <text data-metric="1" x="29" y="94" fill="#F5F5F7" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15.5" font-weight="600">1,129</text>
+  <rect x="150" y="54" width="120" height="50" rx="12" fill="#1F1F23" stroke="#2E2E34" stroke-width="1" />
+  <g transform="translate(160.0 63.0) scale(0.5000)" fill="none" stroke="#4DA3FF" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M6 8.2v7.6M18 15.8V9a3 3 0 0 0-3-3h-3"/><path d="m14 3.5-2.5 2.5L14 8.5"/></g>
+  <text x="176" y="73" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10.8">Pull Requests</text>
+  <text data-metric="1" x="161" y="94" fill="#F5F5F7" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15.5" font-weight="600">58</text>
+  <rect x="282" y="54" width="120" height="50" rx="12" fill="#1F1F23" stroke="#2E2E34" stroke-width="1" />
+  <g transform="translate(292.0 63.0) scale(0.5000)" fill="none" stroke="#4DA3FF" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></g>
+  <text x="308" y="73" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10.8">公开原创库</text>
+  <text data-metric="1" x="293" y="94" fill="#F5F5F7" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15.5" font-weight="600">20</text>
+  <rect x="18" y="114" width="120" height="50" rx="12" fill="#1F1F23" stroke="#2E2E34" stroke-width="1" />
+  <g transform="translate(28.0 123.0) scale(0.5000)" fill="none" stroke="#4DA3FF" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 3.5 7.8 12 12.4l8.5-4.6L12 3.2Z"/><path d="m3.5 12.2 8.5 4.6 8.5-4.6"/><path d="m3.5 16.6 8.5 4.6 8.5-4.6"/></g>
+  <text x="44" y="133" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10.8">参与仓库</text>
+  <text data-metric="1" x="29" y="154" fill="#F5F5F7" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15.5" font-weight="600">41</text>
+  <rect x="150" y="114" width="120" height="50" rx="12" fill="#1F1F23" stroke="#2E2E34" stroke-width="1" />
+  <g transform="translate(160.0 123.0) scale(0.5000)" fill="none" stroke="#4DA3FF" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="1.5" fill="#4DA3FF" stroke="none"/></g>
+  <text x="176" y="133" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10.8">Issues</text>
+  <text data-metric="1" x="161" y="154" fill="#F5F5F7" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15.5" font-weight="600">23</text>
+  <rect x="282" y="114" width="120" height="50" rx="12" fill="#1F1F23" stroke="#2E2E34" stroke-width="1" />
+  <g transform="translate(292.0 123.0) scale(0.5000)" fill="none" stroke="#4DA3FF" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.6 2.5 5.1 5.6.8-4.1 4 1 5.6L12 16.4l-5 2.7 1-5.6-4.1-4 5.6-.8L12 3.6Z"/></g>
+  <text x="308" y="133" fill="#8E8E93" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10.8">Star 总数</text>
+  <text data-metric="1" x="293" y="154" fill="#F5F5F7" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15.5" font-weight="600">15</text>
 </svg>

@@ -11,15 +11,8 @@ profile:
   footer_zh: "先做对自己有用的东西，也希望恰好能帮到你。"
 
 banner:
-  kicker: "四川眉山  |  系统与底层工程"
   title: "KiLiminal"
   subtitle: "@Hi-Jiajun"
-  bio_lines:
-    - "日常写用户态网络转发、操作系统内核驱动与开发辅助工具。"
-    - "偏爱小而直接的方案，在真机上测通什么、还缺什么都会如实写清。"
-  mobile_bio_lines:
-    - "关注网络转发、系统驱动与开发工具，"
-    - "如实记录真机验证结果与未解边界。"
   domain: "hi-jiajun.github.io"
   tiles:
     - icon: "network"

@@ -10,7 +10,7 @@
   <rect x="150" y="54" width="120" height="50" rx="12" fill="#FFFFFF" stroke="#E6E6EB" stroke-width="1" />
   <g transform="translate(160.0 63.0) scale(0.5000)" fill="none" stroke="#0066CC" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M6 8.2v7.6M18 15.8V9a3 3 0 0 0-3-3h-3"/><path d="m14 3.5-2.5 2.5L14 8.5"/></g>
   <text x="176" y="73" fill="#86868B" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10.8">Pull Requests</text>
-  <text data-metric="1" x="161" y="94" fill="#1D1D1F" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15.5" font-weight="600">56</text>
+  <text data-metric="1" x="161" y="94" fill="#1D1D1F" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="15.5" font-weight="600">58</text>
   <rect x="282" y="54" width="120" height="50" rx="12" fill="#FFFFFF" stroke="#E6E6EB" stroke-width="1" />
   <g transform="translate(292.0 63.0) scale(0.5000)" fill="none" stroke="#0066CC" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></g>
   <text x="308" y="73" fill="#86868B" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10.8">公开原创库</text>

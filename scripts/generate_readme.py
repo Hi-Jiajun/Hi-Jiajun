@@ -493,58 +493,50 @@ def render_banner_desktop_svg(banner_cfg: dict[str, Any], avatar_uri: str | None
     clip_main = f"hero-clip-{theme_mode}"
     clip_av = f"avatar-clip-{theme_mode}"
 
-    bio_lines = banner_cfg.get("bio_lines", [])[:2]
-    bio_svg = "\n".join(
-        f'  <text x="36" y="{132 + idx * 23}" fill="{p["text_soft"]}" font-family=\'{SANS_FONT}\' font-size="13.8">{escape(line)}</text>'
-        for idx, line in enumerate(bio_lines)
-    )
-
     avatar_block = ""
-    text_x = 36
+    text_x = 42
     if avatar_uri:
-        text_x = 108
+        text_x = 136
         avatar_block = (
-            f'  <defs><clipPath id="{clip_av}"><rect x="36" y="34" width="58" height="58" rx="15" /></clipPath></defs>\n'
-            f'  <image href="{avatar_uri}" x="36" y="34" width="58" height="58" clip-path="url(#{clip_av})" preserveAspectRatio="xMidYMid slice" />\n'
-            f'  <rect x="36" y="34" width="58" height="58" rx="15" fill="none" stroke="{p["card_border"]}" stroke-width="1" />'
+            f'  <defs><clipPath id="{clip_av}"><rect x="40" y="54" width="76" height="76" rx="19" /></clipPath></defs>\n'
+            f'  <image href="{avatar_uri}" x="40" y="54" width="76" height="76" clip-path="url(#{clip_av})" preserveAspectRatio="xMidYMid slice" />\n'
+            f'  <rect x="40" y="54" width="76" height="76" rx="19" fill="none" stroke="{p["card_border"]}" stroke-width="1" />'
         )
 
     tiles_svg: list[str] = []
-    col_x = [492, 674]
-    row_y = [22, 110]
+    col_x = [488, 672]
+    row_y = [18, 96]
     for idx, tile in enumerate(banner_cfg.get("tiles", [])[:4]):
         tx = col_x[idx % 2]
         ty = row_y[idx // 2]
         icon_name = tile.get("icon", "layers")
         tiles_svg.append(
-            f'  <rect x="{tx}" y="{ty}" width="174" height="78" rx="15" fill="{p["tile_bg"]}" stroke="{p["tile_border"]}" stroke-width="1" />\n'
-            f'  <rect x="{tx + 14}" y="{ty + 14}" width="28" height="28" rx="8" fill="{p["accent_soft"]}" />\n'
-            f'  {svg_icon(icon_name, tx + 20, ty + 20, 16, p["accent"], stroke_w=1.8, bg_fill=p["accent_soft"])}\n'
-            f'  <text x="{tx + 50}" y="{ty + 33}" fill="{p["text"]}" font-family=\'{SANS_FONT}\' font-size="13.5" font-weight="600">{escape(tile["title"])}</text>\n'
-            f'  <text x="{tx + 14}" y="{ty + 62}" fill="{p["muted"]}" font-family=\'{SANS_FONT}\' font-size="11.5">{escape(tile["detail"])}</text>'
+            f'  <rect x="{tx}" y="{ty}" width="176" height="70" rx="15" fill="{p["tile_bg"]}" stroke="{p["tile_border"]}" stroke-width="1" />\n'
+            f'  <rect x="{tx + 13}" y="{ty + 12}" width="26" height="26" rx="7.5" fill="{p["accent_soft"]}" />\n'
+            f'  {svg_icon(icon_name, tx + 18.5, ty + 17.5, 15, p["accent"], stroke_w=1.8, bg_fill=p["accent_soft"])}\n'
+            f'  <text x="{tx + 47}" y="{ty + 30}" fill="{p["text"]}" font-family=\'{SANS_FONT}\' font-size="13.5" font-weight="600">{escape(tile["title"])}</text>\n'
+            f'  <text x="{tx + 14}" y="{ty + 56}" fill="{p["muted"]}" font-family=\'{SANS_FONT}\' font-size="11.5">{escape(tile["detail"])}</text>'
         )
 
     title = banner_cfg.get("title", "KiLiminal")
     subtitle = banner_cfg.get("subtitle", "@Hi-Jiajun")
     domain = banner_cfg.get("domain", "")
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 210" width="880" height="210" role="img" aria-label="{escape(title, quote=True)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 184" width="880" height="184" role="img" aria-label="{escape(title, quote=True)}">
   <defs>
     <clipPath id="{clip_main}">
-      <rect x="0.5" y="0.5" width="879" height="209" rx="22" />
+      <rect x="0.5" y="0.5" width="879" height="183" rx="22" />
     </clipPath>
   </defs>
-  <rect x="0.5" y="0.5" width="879" height="209" rx="22" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="879" height="183" rx="22" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-width="1" />
   <g clip-path="url(#{clip_main})" stroke="{p["arc"]}" stroke-opacity="0.045" fill="none" stroke-width="1.2">
-    <circle cx="480" cy="210" r="140" />
-    <circle cx="480" cy="210" r="220" />
-    <circle cx="480" cy="210" r="300" />
+    <circle cx="480" cy="184" r="130" />
+    <circle cx="480" cy="184" r="210" />
+    <circle cx="480" cy="184" r="290" />
   </g>
 {avatar_block}
-  <text x="{text_x}" y="52" fill="{p["muted"]}" font-family='{SANS_FONT}' font-size="12" font-weight="500">{escape(banner_cfg.get("kicker", ""))}</text>
-  <text x="{text_x}" y="86" fill="{p["text"]}" font-family='{SANS_FONT}' font-size="30" font-weight="700" letter-spacing="-0.5">{escape(title)}<tspan fill="{p["muted"]}" font-size="14.5" font-weight="400">  {escape(subtitle)}</tspan></text>
-{bio_svg}
-  {svg_icon("globe", 36, 172, 14, p["accent"], stroke_w=1.8, bg_fill=p["card_bg"])}
-  <text x="55" y="183.5" fill="{p["accent"]}" font-family='{MONO_FONT}' font-size="12.2" font-weight="500">{escape(domain)}</text>
+  <text x="{text_x}" y="86" fill="{p["text"]}" font-family='{SANS_FONT}' font-size="32" font-weight="700" letter-spacing="-0.5">{escape(title)}<tspan fill="{p["muted"]}" font-size="15" font-weight="400">  {escape(subtitle)}</tspan></text>
+  {svg_icon("globe", text_x, 103, 14, p["accent"], stroke_w=1.8, bg_fill=p["card_bg"])}
+  <text x="{text_x + 19}" y="114.5" fill="{p["accent"]}" font-family='{MONO_FONT}' font-size="12.8" font-weight="500">{escape(domain)}</text>
 {chr(10).join(tiles_svg)}
 </svg>
 '''
@@ -553,45 +545,41 @@ def render_banner_desktop_svg(banner_cfg: dict[str, Any], avatar_uri: str | None
 def render_banner_mobile_svg(banner_cfg: dict[str, Any], avatar_uri: str | None, theme_mode: str) -> str:
     p = APPLE_PALETTE[theme_mode]
     clip_av = f"avatar-m-clip-{theme_mode}"
-    bio_lines = banner_cfg.get("mobile_bio_lines") or banner_cfg.get("bio_lines", [])[:2]
-    bio_svg = "\n".join(
-        f'  <text x="20" y="{98 + idx * 20}" fill="{p["text_soft"]}" font-family=\'{SANS_FONT}\' font-size="12.8">{escape(line)}</text>'
-        for idx, line in enumerate(bio_lines[:2])
-    )
 
     avatar_block = ""
     tx_id = 20
     if avatar_uri:
-        tx_id = 74
+        tx_id = 82
         avatar_block = (
-            f'  <defs><clipPath id="{clip_av}"><rect x="20" y="24" width="44" height="44" rx="11" /></clipPath></defs>\n'
-            f'  <image href="{avatar_uri}" x="20" y="24" width="44" height="44" clip-path="url(#{clip_av})" preserveAspectRatio="xMidYMid slice" />\n'
-            f'  <rect x="20" y="24" width="44" height="44" rx="11" fill="none" stroke="{p["card_border"]}" stroke-width="1" />'
+            f'  <defs><clipPath id="{clip_av}"><rect x="20" y="20" width="50" height="50" rx="13" /></clipPath></defs>\n'
+            f'  <image href="{avatar_uri}" x="20" y="20" width="50" height="50" clip-path="url(#{clip_av})" preserveAspectRatio="xMidYMid slice" />\n'
+            f'  <rect x="20" y="20" width="50" height="50" rx="13" fill="none" stroke="{p["card_border"]}" stroke-width="1" />'
         )
 
     tiles_svg: list[str] = []
     col_x = [18, 199]
-    row_y = [134, 196]
+    row_y = [86, 146]
     for idx, tile in enumerate(banner_cfg.get("tiles", [])[:4]):
         tx = col_x[idx % 2]
         ty = row_y[idx // 2]
         icon_name = tile.get("icon", "layers")
         tiles_svg.append(
-            f'  <rect x="{tx}" y="{ty}" width="173" height="54" rx="13" fill="{p["tile_bg"]}" stroke="{p["tile_border"]}" stroke-width="1" />\n'
-            f'  <rect x="{tx + 10}" y="{ty + 13}" width="26" height="26" rx="7.5" fill="{p["accent_soft"]}" />\n'
-            f'  {svg_icon(icon_name, tx + 15.5, ty + 18.5, 15, p["accent"], stroke_w=1.8, bg_fill=p["accent_soft"])}\n'
-            f'  <text x="{tx + 44}" y="{ty + 24}" fill="{p["text"]}" font-family=\'{SANS_FONT}\' font-size="12.2" font-weight="600">{escape(tile["title"])}</text>\n'
-            f'  <text x="{tx + 44}" y="{ty + 41}" fill="{p["muted"]}" font-family=\'{SANS_FONT}\' font-size="10.2">{escape(tile["detail"])}</text>'
+            f'  <rect x="{tx}" y="{ty}" width="173" height="52" rx="13" fill="{p["tile_bg"]}" stroke="{p["tile_border"]}" stroke-width="1" />\n'
+            f'  <rect x="{tx + 10}" y="{ty + 13}" width="25" height="25" rx="7.5" fill="{p["accent_soft"]}" />\n'
+            f'  {svg_icon(icon_name, tx + 15.2, ty + 18.2, 14.5, p["accent"], stroke_w=1.8, bg_fill=p["accent_soft"])}\n'
+            f'  <text x="{tx + 43}" y="{ty + 23}" fill="{p["text"]}" font-family=\'{SANS_FONT}\' font-size="12.2" font-weight="600">{escape(tile["title"])}</text>\n'
+            f'  <text x="{tx + 43}" y="{ty + 40}" fill="{p["muted"]}" font-family=\'{SANS_FONT}\' font-size="10.2">{escape(tile["detail"])}</text>'
         )
 
     title = banner_cfg.get("title", "KiLiminal")
     subtitle = banner_cfg.get("subtitle", "@Hi-Jiajun")
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 266" width="390" height="266" role="img" aria-label="{escape(title, quote=True)}">
-  <rect x="0.5" y="0.5" width="389" height="265" rx="20" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-width="1" />
+    domain = banner_cfg.get("domain", "")
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 214" width="390" height="214" role="img" aria-label="{escape(title, quote=True)}">
+  <rect x="0.5" y="0.5" width="389" height="213" rx="20" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-width="1" />
 {avatar_block}
-  <text x="{tx_id}" y="40" fill="{p["muted"]}" font-family='{SANS_FONT}' font-size="11" font-weight="500">{escape(banner_cfg.get("kicker", ""))}</text>
-  <text x="{tx_id}" y="64" fill="{p["text"]}" font-family='{SANS_FONT}' font-size="22" font-weight="700" letter-spacing="-0.3">{escape(title)}<tspan fill="{p["muted"]}" font-size="12.5" font-weight="400">  {escape(subtitle)}</tspan></text>
-{bio_svg}
+  <text x="{tx_id}" y="43" fill="{p["text"]}" font-family='{SANS_FONT}' font-size="23" font-weight="700" letter-spacing="-0.3">{escape(title)}<tspan fill="{p["muted"]}" font-size="13" font-weight="400">  {escape(subtitle)}</tspan></text>
+  {svg_icon("globe", tx_id, 52, 12.5, p["accent"], stroke_w=1.8, bg_fill=p["card_bg"])}
+  <text x="{tx_id + 17}" y="62.5" fill="{p["accent"]}" font-family='{MONO_FONT}' font-size="11.5" font-weight="500">{escape(domain)}</text>
 {chr(10).join(tiles_svg)}
 </svg>
 '''

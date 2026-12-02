@@ -5,11 +5,11 @@
   <rect x="14" y="50" width="90" height="52" rx="11" fill="#FFFFFF" stroke="#E6E6EB" stroke-width="1" />
   <g transform="translate(22.0 59.0) scale(0.4583)" fill="none" stroke="#0066CC" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M3 12h5.8M15.2 12H21"/></g>
   <text x="36" y="68.5" fill="#86868B" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10">近一年提交</text>
-  <text x="23" y="91" fill="#1D1D1F" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="14.8" font-weight="600">1,129</text>
+  <text x="23" y="91" fill="#1D1D1F" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="14.8" font-weight="600">1,131</text>
   <rect x="112" y="50" width="90" height="52" rx="11" fill="#FFFFFF" stroke="#E6E6EB" stroke-width="1" />
   <g transform="translate(120.0 59.0) scale(0.4583)" fill="none" stroke="#0066CC" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M6 8.2v7.6M18 15.8V9a3 3 0 0 0-3-3h-3"/><path d="m14 3.5-2.5 2.5L14 8.5"/></g>
   <text x="134" y="68.5" fill="#86868B" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10">合并请求</text>
-  <text x="121" y="91" fill="#1D1D1F" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="14.8" font-weight="600">58</text>
+  <text x="121" y="91" fill="#1D1D1F" font-family='"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace' font-size="14.8" font-weight="600">56</text>
   <rect x="14" y="112" width="90" height="52" rx="11" fill="#FFFFFF" stroke="#E6E6EB" stroke-width="1" />
   <g transform="translate(22.0 121.0) scale(0.4583)" fill="none" stroke="#0066CC" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></g>
   <text x="36" y="130.5" fill="#86868B" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif' font-size="10">公开原创库</text>
